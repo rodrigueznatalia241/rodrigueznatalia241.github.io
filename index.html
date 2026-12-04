@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Natalia Rodríguez Melo · Ciencia de Datos e IA</title>
-<meta name="description" content="Portafolio de Natalia Rodríguez Melo: modelos predictivos, dashboards y asistentes de IA. Fundadora de DSAA, Bogotá.">
+<title>Natalia Rodríguez Melo · Data Science & AI</title>
+<meta name="description" content="Portfolio of Natalia Rodríguez Melo: predictive models, dashboards and AI assistants. Founder of DSAA, Bogotá.">
 <meta name="theme-color" content="#0a0f1f">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Natalia Rodríguez Melo · Ciencia de Datos e IA">
-<meta property="og:description" content="Modelos predictivos, dashboards y chatbots de IA. Mira mis proyectos y prueba mIA en vivo.">
+<meta property="og:title" content="Natalia Rodríguez Melo · Data Science & AI">
+<meta property="og:description" content="Predictive models, dashboards and AI chatbots. See my projects and try mIA live.">
 <meta property="og:url" content="https://rodrigueznatalia241.github.io/">
 <meta property="og:image" content="https://rodrigueznatalia241.github.io/foto.jpg">
 <meta name="twitter:card" content="summary">
@@ -20,7 +20,10 @@ a{color:var(--ac);text-decoration:none}img{max-width:100%}
 .w{max-width:1040px;margin:0 auto;padding:0 22px}
 nav{position:sticky;top:0;z-index:9;background:rgba(10,15,31,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd)}
 nav .w{display:flex;justify-content:space-between;align-items:center;height:56px}
-nav b{letter-spacing:.5px}nav div a{color:var(--mu);margin-left:18px;font-size:.9rem}nav div a:hover{color:var(--ac)}
+nav b{letter-spacing:.5px}nav .m{display:flex;align-items:center}nav .m a{color:var(--mu);margin-right:18px;font-size:.9rem}nav .m a:hover{color:var(--ac)}
+.lg{display:flex;border:1px solid var(--bd);border-radius:99px;overflow:hidden}
+.lg button{cursor:pointer;border:0;background:transparent;color:var(--mu);font:700 .78rem inherit;font-family:inherit;padding:6px 13px}
+.lg button.on{background:var(--b);color:#fff}
 .hero{text-align:center;padding:64px 0 40px;background:radial-gradient(700px 360px at 50% -5%,rgba(63,115,194,.45),transparent)}
 .ph{width:190px;height:190px;border-radius:50%;object-fit:cover;border:3px solid var(--ac);box-shadow:0 0 0 9px rgba(125,211,252,.12),0 20px 60px rgba(63,115,194,.5)}
 h1{font-size:clamp(2rem,6vw,3.3rem);margin:22px 0 4px;line-height:1.1}
@@ -60,31 +63,32 @@ h2{font-size:1.9rem;margin:4px 0 8px}.sub{color:var(--mu);margin:0 0 28px;max-wi
 .tl div{position:relative;margin-bottom:22px}.tl div:before{content:"";position:absolute;left:-29px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--ac)}
 .tl b{display:block}.tl small{color:var(--ac)}.tl p{margin:3px 0 0;color:var(--mu);font-size:.93rem}
 .ct{text-align:center}footer{padding:34px 0;border-top:1px solid var(--bd);text-align:center;color:var(--mu);font-size:.88rem}
-@media(max-width:760px){.two{grid-template-columns:1fr}nav div a:nth-child(n+4){display:none}.live iframe{height:520px}}
+@media(max-width:760px){.two{grid-template-columns:1fr}nav .m a{display:none}.live iframe{height:520px}}
 </style>
 </head>
 <body>
-<nav><div class="w"><b>NRM</b><div><a href="#sobre-mi">Sobre mí</a><a href="#proyectos">Proyectos</a><a href="#demo">Demo en vivo</a><a href="#experiencia">Experiencia</a><a href="#contacto">Contacto</a></div></div></nav>
+<nav><div class="w"><b>NRM</b><div class="m"><a href="#about" data-es="Sobre mí">About</a><a href="#projects" data-es="Proyectos">Projects</a><a href="#demo" data-es="Demo en vivo">Live demo</a><a href="#experience" data-es="Experiencia">Experience</a><a href="#contact" data-es="Contacto">Contact</a>
+<div class="lg"><button id="b-en" class="on">EN</button><button id="b-es">ES</button></div></div></div></nav>
 
 <header class="hero"><div class="w">
 <img class="ph" src="./foto.jpg" alt="Natalia Rodríguez Melo" width="190" height="190">
 <h1>Natalia Rodríguez Melo</h1>
-<div class="ty" id="ty" aria-label="Ciencia de Datos e IA"></div>
-<p class="tag">Convierto datos en decisiones y la IA en herramientas que cuidan a las personas.</p>
+<div class="ty" id="ty" aria-label="Data Science and AI"></div>
+<p class="tag" data-es="Convierto datos en decisiones y la IA en herramientas que cuidan a las personas.">I turn data into decisions and AI into tools that care for people.</p>
 <div class="soc">
-<a class="p" href="#proyectos">Ver proyectos</a>
+<a class="p" href="#projects" data-es="Ver proyectos">View projects</a>
 <a href="https://linkedin.com/in/nataliarodriguezmelo" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linkedin/linkedin-plain.svg" alt="">LinkedIn</a>
 <a href="https://github.com/rodrigueznatalia241" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" alt="">GitHub</a>
-<a href="mailto:rodrigueznatalia241@gmail.com">✉ Correo</a>
+<a href="mailto:rodrigueznatalia241@gmail.com">✉ <span data-es="Correo">Email</span></a>
 </div>
-<div class="st"><div><b>1.170+</b><small>horas de experiencia</small></div><div><b>2</b><small>retos ganados</small></div><div><b>9</b><small>proyectos</small></div><div><b>ES · EN · DE</b><small>idiomas</small></div></div>
+<div class="st"><div><b>1,170+</b><small data-es="horas de experiencia">hours of experience</small></div><div><b>2</b><small data-es="retos ganados">challenges won</small></div><div><b>9</b><small data-es="proyectos">projects</small></div><div><b>ES · EN · DE</b><small data-es="idiomas">languages</small></div></div>
 </div></header>
 
-<section id="sobre-mi"><div class="w two">
-<div><div class="ey">Sobre mí</div><h2>Datos con propósito</h2>
-<p>Estudio el doble programa de <b>Ingeniería Industrial</b> (estudios finalizados, en proceso de grado) y <b>Ciencia de Datos</b> (5.º semestre) en la Universidad de La Sabana, en Bogotá.</p>
-<p>Desarrollo modelos predictivos, tableros y asistentes de IA aplicados a educación, salud y operaciones. Soy fundadora y presidenta de <b>DSAA</b>, el grupo representativo de científicos de datos e IA de Bogotá, y representante estudiantil del programa de Ciencia de Datos (2026–2027).</p></div>
-<div><div class="ey">Stack</div><h2>Herramientas</h2>
+<section id="about"><div class="w two">
+<div><div class="ey" data-es="Sobre mí">About me</div><h2 data-es="Datos con propósito">Data with purpose</h2>
+<p data-es="Estudio el doble programa de <b>Ingeniería Industrial</b> (estudios finalizados, en proceso de grado) y <b>Ciencia de Datos</b> (5.º semestre) en la Universidad de La Sabana, en Bogotá.">I'm pursuing a double degree in <b>Industrial Engineering</b> (coursework completed, degree in progress) and <b>Data Science</b> (5th semester) at Universidad de La Sabana in Bogotá.</p>
+<p data-es="Desarrollo modelos predictivos, tableros y asistentes de IA aplicados a educación, salud y operaciones. Soy fundadora y presidenta de <b>DSAA</b>, el grupo representativo de científicos de datos e IA de Bogotá, y representante estudiantil del programa de Ciencia de Datos (2026–2027).">I build predictive models, dashboards and AI assistants applied to education, health and operations. I'm the founder and president of <b>DSAA</b>, Bogotá's representative group of data scientists and AI, and student representative for the Data Science program (2026–2027).</p></div>
+<div><div class="ey">Stack</div><h2 data-es="Herramientas">Tools</h2>
 <div class="icons">
 <figure><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="">Python</figure>
 <figure><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/scikitlearn/scikitlearn-original.svg" alt="">scikit-learn</figure>
@@ -93,37 +97,37 @@ h2{font-size:1.9rem;margin:4px 0 8px}.sub{color:var(--mu);margin:0 0 28px;max-wi
 <figure><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="">JavaScript</figure>
 <figure><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="">Git</figure>
 </div>
-<div class="chips"><span class="chip">Power BI · DAX</span><span class="chip">Tableau</span><span class="chip">Looker Studio</span><span class="chip">Excel avanzado</span><span class="chip">Machine Learning</span><span class="chip">Deep Learning</span><span class="chip">NLP</span><span class="chip">Series de tiempo</span><span class="chip">EDA</span><span class="chip">Automatización</span></div></div>
+<div class="chips"><span class="chip">Power BI · DAX</span><span class="chip">Tableau</span><span class="chip">Looker Studio</span><span class="chip">Advanced Excel</span><span class="chip">Machine Learning</span><span class="chip">Deep Learning</span><span class="chip">NLP</span><span class="chip">Time series</span><span class="chip">EDA</span><span class="chip">Automation</span></div></div>
 </div></section>
 
-<section id="proyectos" class="alt"><div class="w">
-<div class="ey">Portafolio</div><h2>Proyectos destacados</h2><p class="sub">Modelos, tableros y asistentes de IA aplicados a problemas reales.</p>
+<section id="projects" class="alt"><div class="w">
+<div class="ey" data-es="Portafolio">Portfolio</div><h2 data-es="Proyectos destacados">Featured projects</h2><p class="sub" data-es="Modelos, tableros y asistentes de IA aplicados a problemas reales.">Models, dashboards and AI assistants applied to real problems.</p>
 <div class="grid" id="pg"></div></div></section>
 
 <section id="demo"><div class="w">
-<div class="ey">Demo en vivo</div><h2>Pruébalo aquí mismo</h2><p class="sub">Interactúa con mIA y con los tableros sin salir de la página.</p>
-<div class="live"><div class="tabs" id="tabs"></div><iframe id="fr" title="Demo en vivo" loading="lazy" allow="microphone; autoplay; fullscreen" referrerpolicy="no-referrer"></iframe>
-<div class="ft"><span id="cap"></span><a id="op" target="_blank" rel="noopener">Abrir en pestaña nueva ↗</a></div></div>
+<div class="ey" data-es="Demo en vivo">Live demo</div><h2 data-es="Pruébalo aquí mismo">Try it right here</h2><p class="sub" data-es="Interactúa con mIA y con los tableros sin salir de la página.">Interact with mIA and the dashboards without leaving the page.</p>
+<div class="live"><div class="tabs" id="tabs"></div><iframe id="fr" title="Live demo" loading="lazy" allow="microphone; autoplay; fullscreen" referrerpolicy="no-referrer"></iframe>
+<div class="ft"><span id="cap"></span><a id="op" target="_blank" rel="noopener" data-es="Abrir en pestaña nueva ↗">Open in new tab ↗</a></div></div>
 </div></section>
 
-<section id="experiencia" class="alt"><div class="w two">
-<div><div class="ey">Trayectoria</div><h2>Experiencia</h2>
+<section id="experience" class="alt"><div class="w two">
+<div><div class="ey" data-es="Trayectoria">Career</div><h2 data-es="Experiencia">Experience</h2>
 <div class="tl">
-<div><b>Analista de datos y automatización · Estudiante PAT</b><small>Universidad de La Sabana · 2023 – actual</small><p>Indicadores, Python/SQL e IA para Admisiones y la Facultad de Enfermería.</p></div>
-<div><b>Fundadora y Presidenta · DSAA</b><small>2024 – actual</small><p>Formación, networking e iniciativas de ciencia de datos e IA en Bogotá.</p></div>
-<div><b>Representante Estudiantil · Ciencia de Datos</b><small>2026 – 2027</small><p>Vocería y gestión de propuestas estudiantiles.</p></div>
-<div><b>Micropráctica · Yazaki</b><small>May – Jun 2025</small><p>Mejora continua y decisiones basadas en datos.</p></div>
-<div><b>Micropráctica en Mercadeo · Pharvet</b><small>Ene – May 2023</small><p>Estrategias de marca. Mejor Práctica del año.</p></div>
+<div><b data-es="Analista de datos y automatización · Estudiante PAT">Data & automation analyst · PAT student</b><small>Universidad de La Sabana · 2023 – <span data-es="actual">present</span></small><p data-es="Indicadores, Python/SQL e IA para Admisiones y la Facultad de Enfermería.">Indicators, Python/SQL and AI for Admissions and the Nursing School.</p></div>
+<div><b data-es="Fundadora y Presidenta · DSAA">Founder & President · DSAA</b><small>2024 – <span data-es="actual">present</span></small><p data-es="Formación, networking e iniciativas de ciencia de datos e IA en Bogotá.">Training, networking and data science & AI initiatives in Bogotá.</p></div>
+<div><b data-es="Representante Estudiantil · Ciencia de Datos">Student Representative · Data Science</b><small>2026 – 2027</small><p data-es="Vocería y gestión de propuestas estudiantiles.">Student voice and management of student proposals.</p></div>
+<div><b data-es="Micropráctica · Yazaki">Micro-internship · Yazaki</b><small data-es="May – Jun 2025">May – Jun 2025</small><p data-es="Mejora continua y decisiones basadas en datos.">Continuous improvement and data-driven decisions.</p></div>
+<div><b data-es="Micropráctica en Mercadeo · Pharvet">Marketing micro-internship · Pharvet</b><small data-es="Ene – May 2023">Jan – May 2023</small><p data-es="Estrategias de marca. Mejor Práctica del año.">Brand strategy. Named Best Practice of the year.</p></div>
 </div></div>
-<div><div class="ey">Formación</div><h2>Estudios</h2>
+<div><div class="ey" data-es="Formación">Education</div><h2 data-es="Estudios">Studies</h2>
 <div class="tl">
-<div><b>Ciencia de Datos</b><small>Universidad de La Sabana · 2024 – actual</small><p>Machine learning, deep learning, series de tiempo y gestión de datos.</p></div>
-<div><b>Ingeniería Industrial</b><small>Universidad de La Sabana · 2021 – 2026</small><p>Procesos, mercadeo, logística y gestión organizacional.</p></div></div>
-<div class="ey" style="margin-top:26px">Idiomas</div>
-<div class="chips" style="margin-top:8px"><span class="chip">Español · nativo</span><span class="chip">Inglés · avanzado</span><span class="chip">Alemán · intermedio</span></div></div>
+<div><b data-es="Ciencia de Datos">Data Science</b><small>Universidad de La Sabana · 2024 – <span data-es="actual">present</span></small><p data-es="Machine learning, deep learning, series de tiempo y gestión de datos.">Machine learning, deep learning, time series and data management.</p></div>
+<div><b data-es="Ingeniería Industrial">Industrial Engineering</b><small>Universidad de La Sabana · 2021 – 2026</small><p data-es="Procesos, mercadeo, logística y gestión organizacional.">Processes, marketing, logistics and organizational management.</p></div></div>
+<div class="ey" style="margin-top:26px" data-es="Idiomas">Languages</div>
+<div class="chips" style="margin-top:8px"><span class="chip" data-es="Español · nativo">Spanish · native</span><span class="chip" data-es="Inglés · avanzado">English · advanced</span><span class="chip" data-es="Alemán · intermedio">German · intermediate</span></div></div>
 </div></section>
 
-<section id="contacto"><div class="w ct"><div class="ey">Contacto</div><h2>Trabajemos juntos</h2><p class="sub" style="margin:0 auto 22px">Si tienes un proyecto, una colaboración o una oportunidad, escríbeme.</p>
+<section id="contact"><div class="w ct"><div class="ey" data-es="Contacto">Contact</div><h2 data-es="Trabajemos juntos">Let's work together</h2><p class="sub" style="margin:0 auto 22px" data-es="Si tienes un proyecto, una colaboración o una oportunidad, escríbeme.">Have a project, a collaboration or an opportunity? Get in touch.</p>
 <div class="soc"><a class="p" href="mailto:rodrigueznatalia241@gmail.com">rodrigueznatalia241@gmail.com</a><a href="https://linkedin.com/in/nataliarodriguezmelo" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/rodrigueznatalia241" target="_blank" rel="noopener">GitHub</a></div></div></section>
 <footer>© 2026 Natalia Rodríguez Melo · Bogotá, Colombia</footer>
 
@@ -132,27 +136,37 @@ const PB1="https://app.powerbi.com/view?r=eyJrIjoiYTc5NTdmZDktMmYxMS00Y2QyLWJhZD
 const PB2="https://app.powerbi.com/view?r=eyJrIjoiNmJiYzIyY2EtZDcxMS00MjZmLTlhOWMtNzlkM2Q4ZDI4MzlhIiwidCI6ImFjYTUxNjMxLTAwZmUtNDkwZC05MWFiLTE2M2VmODcyNjBlZSIsImMiOjR9";
 const MIA="https://rodrigueznatalia241.github.io/mia/MIA.html";
 const TB="https://public.tableau.com/app/profile/maria.jos.dangond.miranda/viz/SUICIDIOS/TABLERO?publish=yes";
+const LB={try:["Try mIA","Probar mIA"],code:["Code","Código"],proj:["View project","Ver proyecto"],live:["View live","Ver en vivo"],dash:["Open dashboard","Abrir tablero"],repo:["View repository","Ver repositorio"]};
 const P=[
-{i:"🧠",big:1,t:"mIA · Asistente de IA para el bienestar de estudiantes",d:"Chatbot con voz y texto que escucha a estudiantes en momentos de crisis, los ayuda a recuperar calma y, si detecta señales de riesgo, los conecta con un profesional. Modelo predictivo (TF-IDF y similitud de coseno) entrenado con datos propios, con un protocolo de crisis que se revisa siempre antes de responder.",g:["Python","scikit-learn","NLP","JavaScript","Web Speech"],l:[["Probar mIA","#demo"],["Código","https://github.com/rodrigueznatalia241/mia"]],tab:0},
-{i:"🏆",b:"1.er lugar · 2024",t:"Infórmate y Decide",d:"Modelo predictivo que, a partir de un cuestionario, identifica los intereses de cada persona (educación, salud, etc.) y le muestra planes de gobierno y candidatos afines sin inducir el voto. Implementado luego en la comunidad universitaria.",g:["Machine Learning","Clasificación","Web"],l:[["Ver proyecto","https://laurareyma.github.io/reto-informate-y-decide/"]]},
-{i:"📊",t:"Uso de la IA en estudiantes de Ciencia de Datos",d:"Informe construido desde la recolección propia de datos. Incluye modelo entidad-relación, tablas y medidas DAX.",g:["Power BI","DAX","Modelo E-R"],l:[["Ver en vivo","#demo"]],tab:1},
-{i:"🎗️",t:"Estudio epidemiológico de cáncer",d:"Análisis de una base de datos pública con tablas relacionadas, funciones DAX y visualizaciones para explorar la enfermedad en la población.",g:["Power BI","DAX","Datos públicos"],l:[["Ver en vivo","#demo"]],tab:2},
-{i:"🎬",t:"The Chosen · Faith to Film Lab",d:"Reto con Netflix (jul–sep 2026): ciencia de datos para entender el impacto de la nueva temporada en las nuevas generaciones, con EDA y modelos de machine learning.",g:["EDA","Machine Learning","Dashboard"],l:[["Ver en vivo","#demo"]],tab:3},
-{i:"💙",t:"Prevención del suicidio en jóvenes",d:"Tablero en Tableau con datos de Medicina Legal sobre el fenómeno del suicidio y cómo prevenirlo en jóvenes.",g:["Tableau","Salud pública","EDA"],l:[["Abrir tablero",TB]]},
-{i:"❤️",t:"Riesgo clínico · Heart Disease (UCI)",d:"Análisis de riesgo clínico con el dataset Heart Disease de UCI aplicando probabilidad y estadística.",g:["Python","Estadística","Probabilidad"],l:[["Ver repositorio","https://github.com/rodrigueznatalia241/heart-disease-riesgo-clinico"]]},
-{i:"🚑",big:1,t:"Sami · Chatbot de IA para la detección temprana de riesgo en salud mental",d:"Proyecto de Ciencia de Datos (2025, Universidad de La Sabana). A partir de los síntomas que reporta una persona, un modelo predictivo detecta posibles alertas de riesgo de vida y las clasifica con un sistema tipo semáforo según su urgencia, para apoyar a médicos y psicólogos en la identificación y atención temprana de casos. Es una herramienta de apoyo que complementa el criterio profesional.",g:["Modelo predictivo","Clasificación","Chatbot","Python","Salud mental"],l:[]},
-{i:"🌎",big:1,b:"Ganadora · 2024",t:"Reto Internacional de Ciencia de Datos · Colombia, Argentina y Uruguay",d:"Única edición realizada hasta la fecha de este reto, organizado junto a universidades de Colombia, Argentina y Uruguay. El caso consistió en analizar datos de una empresa de logística y entrega de paquetes y, con base en los hallazgos, formular estrategias de mejora operativa.",g:["Analítica de datos","Logística","Mejora operativa","Toma de decisiones"],l:[]}
+{i:"🧠",big:1,t:["mIA · AI assistant for student well-being","mIA · Asistente de IA para el bienestar de estudiantes"],d:["Voice and text chatbot that listens to students in moments of crisis, helps them find calm and, if it detects warning signs, connects them with a professional. Predictive model (TF-IDF and cosine similarity) trained on custom data, with a crisis protocol that is always checked before any reply.","Chatbot con voz y texto que escucha a estudiantes en momentos de crisis, los ayuda a recuperar calma y, si detecta señales de riesgo, los conecta con un profesional. Modelo predictivo (TF-IDF y similitud de coseno) entrenado con datos propios, con un protocolo de crisis que se revisa siempre antes de responder."],g:["Python","scikit-learn","NLP","JavaScript","Web Speech"],l:[["try","#demo"],["code","https://github.com/rodrigueznatalia241/mia"]],tab:0},
+{i:"🏆",b:["1st place · 2024","1.er lugar · 2024"],t:["Infórmate y Decide","Infórmate y Decide"],d:["Predictive model that, from a questionnaire, identifies each person's interests (education, health, etc.) and shows matching government plans and candidates without steering the vote. Later deployed in the university community.","Modelo predictivo que, a partir de un cuestionario, identifica los intereses de cada persona (educación, salud, etc.) y le muestra planes de gobierno y candidatos afines sin inducir el voto. Implementado luego en la comunidad universitaria."],g:["Machine Learning","Classification","Web"],l:[["proj","https://laurareyma.github.io/reto-informate-y-decide/"]]},
+{i:"📊",t:["AI use among Data Science students","Uso de la IA en estudiantes de Ciencia de Datos"],d:["Report built from original data collection. Includes entity-relationship model, tables and DAX measures.","Informe construido desde la recolección propia de datos. Incluye modelo entidad-relación, tablas y medidas DAX."],g:["Power BI","DAX","E-R model"],l:[["live","#demo"]],tab:1},
+{i:"🎗️",t:["Cancer epidemiology study","Estudio epidemiológico de cáncer"],d:["Analysis of a public cancer dataset with related tables, DAX functions and visuals to explore the disease in the population.","Análisis de una base de datos pública con tablas relacionadas, funciones DAX y visualizaciones para explorar la enfermedad en la población."],g:["Power BI","DAX","Public data"],l:[["live","#demo"]],tab:2},
+{i:"🎬",t:["The Chosen · Faith to Film Lab","The Chosen · Faith to Film Lab"],d:["Challenge with Netflix (Jul–Sep 2026): data science to understand the impact of the new season on younger generations, using EDA and machine learning models.","Reto con Netflix (jul–sep 2026): ciencia de datos para entender el impacto de la nueva temporada en las nuevas generaciones, con EDA y modelos de machine learning."],g:["EDA","Machine Learning","Dashboard"],l:[["live","#demo"]],tab:3},
+{i:"💙",t:["Youth suicide prevention","Prevención del suicidio en jóvenes"],d:["Tableau dashboard using Legal Medicine data on suicide and how to prevent it among young people.","Tablero en Tableau con datos de Medicina Legal sobre el fenómeno del suicidio y cómo prevenirlo en jóvenes."],g:["Tableau","Public health","EDA"],l:[["dash",TB]]},
+{i:"❤️",t:["Clinical risk · Heart Disease (UCI)","Riesgo clínico · Heart Disease (UCI)"],d:["Clinical risk analysis with the UCI Heart Disease dataset using probability and statistics.","Análisis de riesgo clínico con el dataset Heart Disease de UCI aplicando probabilidad y estadística."],g:["Python","Statistics","Probability"],l:[["repo","https://github.com/rodrigueznatalia241/heart-disease-riesgo-clinico"]]},
+{i:"🚑",big:1,t:["Sami · AI chatbot for early detection of mental health risk","Sami · Chatbot de IA para la detección temprana de riesgo en salud mental"],d:["Data Science project (2025, Universidad de La Sabana). From the symptoms a person reports, a predictive model detects possible life-risk alerts and classifies them with a traffic-light system by urgency, supporting doctors and psychologists in the early identification and care of cases. It is a support tool that complements professional judgment.","Proyecto de Ciencia de Datos (2025, Universidad de La Sabana). A partir de los síntomas que reporta una persona, un modelo predictivo detecta posibles alertas de riesgo de vida y las clasifica con un sistema tipo semáforo según su urgencia, para apoyar a médicos y psicólogos en la identificación y atención temprana de casos. Es una herramienta de apoyo que complementa el criterio profesional."],g:["Predictive model","Classification","Chatbot","Python","Mental health"],l:[]},
+{i:"🌎",big:1,b:["Winner · 2024","Ganadora · 2024"],t:["International Data Science Challenge · Colombia, Argentina & Uruguay","Reto Internacional de Ciencia de Datos · Colombia, Argentina y Uruguay"],d:["The only edition held to date of this challenge, run with universities from Colombia, Argentina and Uruguay. The case: analyze data from a logistics and package-delivery company and, based on the findings, propose operational improvement strategies.","Única edición realizada hasta la fecha de este reto, organizado junto a universidades de Colombia, Argentina y Uruguay. El caso consistió en analizar datos de una empresa de logística y entrega de paquetes y, con base en los hallazgos, formular estrategias de mejora operativa."],g:["Data analytics","Logistics","Operational improvement","Decision-making"],l:[]}
 ];
-const T=[["mIA",MIA,"mIA: escribe o usa el micrófono para conversar."],["Power BI · IA en estudiantes",PB1,"Uso de la IA en estudiantes de Ciencia de Datos."],["Power BI · Cáncer",PB2,"Estudio epidemiológico de cáncer con DAX."],["The Chosen","./dashboard-the-chosen.html","Dashboard Gen Z · The Chosen × Netflix."]];
-document.getElementById("pg").innerHTML=P.map(p=>`<article class="card${p.big?" big":""}"><span class="i">${p.i}</span>${p.b?`<span class="bd">${p.b}</span>`:""}<h3>${p.t}</h3><p>${p.d}</p><div class="chips">${p.g.map(x=>`<span class="chip">${x}</span>`).join("")}</div><div class="lk">${p.l.map(([n,u])=>`<a href="${u}"${u[0]=="#"?` data-t="${p.tab}"`:` target="_blank" rel="noopener"`}>${n} →</a>`).join("")}</div></article>`).join("");
-const fr=document.getElementById("fr"),tb=document.getElementById("tabs");
-function show(i){[...tb.children].forEach((b,k)=>b.classList.toggle("on",k==i));fr.src=T[i][1];document.getElementById("cap").textContent=T[i][2];document.getElementById("op").href=T[i][1]}
+const T=[["mIA",MIA,["mIA: type or use the microphone to chat.","mIA: escribe o usa el micrófono para conversar."]],["Power BI · AI use",PB1,["AI use among Data Science students.","Uso de la IA en estudiantes de Ciencia de Datos."]],["Power BI · Cancer",PB2,["Cancer epidemiology study with DAX.","Estudio epidemiológico de cáncer con DAX."]],["The Chosen","./dashboard-the-chosen.html",["Gen Z dashboard · The Chosen × Netflix.","Dashboard Gen Z · The Chosen × Netflix."]]];
+const LN={en:["Data Science & AI","Predictive models · Dashboards · Chatbots","Founder of DSAA · Bogotá"],es:["Ciencia de Datos e IA","Modelos predictivos · Dashboards · Chatbots","Fundadora de DSAA · Bogotá"]};
+let lang="en",cur=0;
+const $=id=>document.getElementById(id),fr=$("fr"),tb=$("tabs");
+function cards(){const k=lang=="es"?1:0;$("pg").innerHTML=P.map(p=>`<article class="card${p.big?" big":""}"><span class="i">${p.i}</span>${p.b?`<span class="bd">${p.b[k]}</span>`:""}<h3>${p.t[k]}</h3><p>${p.d[k]}</p><div class="chips">${p.g.map(x=>`<span class="chip">${x}</span>`).join("")}</div><div class="lk">${p.l.map(([n,u])=>`<a href="${u}"${u[0]=="#"?` data-t="${p.tab}"`:` target="_blank" rel="noopener"`}>${LB[n][k]} →</a>`).join("")}</div></article>`).join("");
+document.querySelectorAll("[data-t]").forEach(a=>a.addEventListener("click",()=>{const n=+a.dataset.t;setTimeout(()=>show(n),50)}))}
+function show(i){cur=i;[...tb.children].forEach((b,k)=>b.classList.toggle("on",k==i));if(fr.getAttribute("src")!=T[i][1])fr.src=T[i][1];$("cap").textContent=T[i][2][lang=="es"?1:0];$("op").href=T[i][1]}
 T.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t[0];b.onclick=()=>show(i);tb.appendChild(b)});
-document.querySelectorAll("[data-t]").forEach(a=>a.addEventListener("click",()=>{const n=+a.dataset.t;if(!isNaN(n))setTimeout(()=>show(n),50)}));
-let started=false;new IntersectionObserver((e,o)=>{if(e[0].isIntersecting&&!started){started=true;show(0);o.disconnect()}},{rootMargin:"200px"}).observe(document.getElementById("demo"));
-// escritura animada
-const L=["Ciencia de Datos e IA","Modelos predictivos · Dashboards · Chatbots","Fundadora de DSAA · Bogotá"],ty=document.getElementById("ty");let a=0,c=0,d=1;
-(function tick(){const s=L[a];c+=d;ty.textContent=s.slice(0,c);if(d>0&&c==s.length){d=-1;return setTimeout(tick,1500)}if(d<0&&c==0){d=1;a=(a+1)%L.length}setTimeout(tick,d>0?65:28)})();
+function setLang(l){lang=l;document.documentElement.lang=l;
+document.querySelectorAll("[data-es]").forEach(e=>{if(!e.dataset.en)e.dataset.en=e.innerHTML;e.innerHTML=l=="es"?e.dataset.es:e.dataset.en});
+$("b-en").classList.toggle("on",l=="en");$("b-es").classList.toggle("on",l=="es");
+document.title=l=="es"?"Natalia Rodríguez Melo · Ciencia de Datos e IA":"Natalia Rodríguez Melo · Data Science & AI";
+cards();if(fr.getAttribute("src"))show(cur);try{localStorage.setItem("lang",l)}catch(e){}}
+$("b-en").onclick=()=>setLang("en");$("b-es").onclick=()=>setLang("es");
+let started=false;new IntersectionObserver((e,o)=>{if(e[0].isIntersecting&&!started){started=true;show(0);o.disconnect()}},{rootMargin:"200px"}).observe($("demo"));
+let a=0,c=0,d=1;const ty=$("ty");
+(function tick(){const s=LN[lang][a%3];c+=d;ty.textContent=s.slice(0,c);if(d>0&&c>=s.length){d=-1;return setTimeout(tick,1500)}if(d<0&&c<=0){d=1;a=(a+1)%3}setTimeout(tick,d>0?65:28)})();
+let init="en";try{const q=new URLSearchParams(location.search).get("lang");init=q||localStorage.getItem("lang")||"en"}catch(e){}
+setLang(init=="es"?"es":"en");
 </script>
 </body>
 </html>
