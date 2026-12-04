@@ -1,0 +1,907 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gen Z y The Chosen · Faith to Film Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f2f2ef; --surface:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --muted:#85847b; --line:#e2e1da; --wash:#f0efec;
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#4a3aa7; --base:#a3a8ae; --warn:#b5730a;
+  --seq0:#cde2fb; --seq1:#0d366b;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif; --sans:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){
+  color-scheme:dark; --bg:#121211; --surface:#1a1a19; --ink:#fff; --ink2:#c3c2b7; --muted:#8f8e84; --line:#2d2d2a; --wash:#242422;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#9085e9; --base:#6c7279; --warn:#e0a13a; --seq0:#16365f; --seq1:#9ec5f4;}}
+:root[data-theme="dark"]{
+  color-scheme:dark; --bg:#121211; --surface:#1a1a19; --ink:#fff; --ink2:#c3c2b7; --muted:#8f8e84; --line:#2d2d2a; --wash:#242422;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#9085e9; --base:#6c7279; --warn:#e0a13a; --seq0:#16365f; --seq1:#9ec5f4;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header.top{padding:34px 0 18px}
+h1{font:600 clamp(30px,5vw,50px)/1.05 var(--serif);letter-spacing:-.01em;margin:0 0 8px}
+h1 em{font-style:italic;font-weight:500;color:var(--s1)}
+.lede{color:var(--ink2);max-width:62ch;margin:0}
+.badge{display:inline-flex;gap:8px;align-items:center;margin-top:14px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink2);font-size:13px}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--warn)}
+#theme{position:absolute;right:20px;top:20px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;cursor:pointer;color:var(--ink2)}
+.sticky{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.tabs button{background:none;border:0;padding:12px 14px;cursor:pointer;color:var(--ink2);font-weight:500;border-bottom:2px solid transparent;white-space:nowrap}
+nav.tabs button:hover{color:var(--ink)}
+nav.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--s1)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0 12px}
+details.ms{position:relative}
+details.ms summary{list-style:none;cursor:pointer;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 10px;color:var(--ink2);display:flex;gap:6px;align-items:center;user-select:none}
+details.ms summary::-webkit-details-marker{display:none}
+details.ms summary:after{content:'▾';font-size:11px;color:var(--muted)}
+details.ms[open] summary{border-color:var(--s1);color:var(--ink)}
+details.ms summary b{background:var(--s1);color:#fff;border-radius:99px;padding:0 7px;font-size:12px;font-weight:600}
+details.ms .menu{position:absolute;top:calc(100% + 6px);left:0;min-width:240px;max-height:300px;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px;box-shadow:0 8px 28px rgba(0,0,0,.18);z-index:30}
+details.ms label{display:flex;gap:8px;align-items:center;padding:6px 8px;border-radius:6px;cursor:pointer;font-size:14px}
+details.ms label:hover{background:var(--wash)}
+details.ms label span.n{margin-left:auto;color:var(--muted);font-size:12px}
+.ghost{border:0;background:none;color:var(--s1);cursor:pointer;padding:6px 8px;border-radius:6px}
+.ghost:hover{background:var(--wash)}
+.count{margin-left:auto;color:var(--ink2);font-size:13px}
+.count b{color:var(--ink);font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:10px}
+.chip{display:inline-flex;gap:6px;align-items:center;background:var(--wash);border-radius:99px;padding:3px 6px 3px 10px;font-size:13px;color:var(--ink2);border:0}
+.chip button{border:0;background:none;cursor:pointer;color:var(--muted);font-size:15px;line-height:1;padding:0 4px}
+.chip button:hover{color:var(--ink)}
+main{padding:22px 0 60px}
+.view{display:none}.view.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}
+.panel h2{font:600 22px/1.2 var(--serif);margin:0 0 4px}
+.panel h2+p,.sub{color:var(--ink2);margin:0 0 14px;font-size:14px;max-width:70ch}
+.row{display:flex;gap:18px;flex-wrap:wrap}.row>*{flex:1 1 380px;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi .v{font:600 34px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.kpi .l{color:var(--ink2);font-size:13px;margin-top:2px}
+.kpi.hl{border-color:var(--s1)}
+.kpi.hl .v{color:var(--s1)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--wash)}
+.seg button{border:0;background:none;padding:7px 14px;cursor:pointer;color:var(--ink2);font-weight:500}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--surface)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.tools label{color:var(--ink2);font-size:13px;display:flex;gap:6px;align-items:center}
+select,input[type=search],input[type=range]{accent-color:var(--s1)}
+select,input[type=search]{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 8px;max-width:100%}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:500}
+.btn:hover{border-color:var(--s1)}
+.btn.pri{background:var(--s1);border-color:var(--s1);color:#fff}
+svg{display:block;max-width:100%;overflow:visible}
+svg text{font-family:var(--sans);fill:var(--ink2);font-size:12px}
+svg .t1{fill:var(--ink)}
+svg .grid{stroke:var(--line);stroke-width:1}
+svg .axis{stroke:var(--muted);stroke-width:1}
+.hit{cursor:pointer}
+#tip{position:fixed;z-index:100;pointer-events:none;background:var(--ink);color:var(--surface);padding:8px 10px;border-radius:8px;font-size:13px;max-width:280px;opacity:0;transition:opacity .12s;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#tip b{display:block;margin-bottom:2px}
+#tip div.r{display:flex;justify-content:space-between;gap:14px}
+#tip div.r span:last-child{font-weight:600;font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 0}
+.legend button{border:0;background:none;display:flex;gap:7px;align-items:center;cursor:pointer;color:var(--ink2);padding:2px 0;font-size:13px}
+.legend button.off{opacity:.4}
+.legend svg{width:14px;height:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.scard{border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;background:var(--surface);transition:border-color .2s,transform .2s;position:relative}
+.scard:hover{transform:translateY(-2px)}
+.scard.active{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.scard h3{font:600 18px/1.2 var(--serif);margin:0 0 2px;display:flex;align-items:center;gap:8px}
+.scard .big{font:600 28px var(--serif);float:right}
+.scard p{margin:4px 0 10px;color:var(--ink2);font-size:13px}
+.mini{display:grid;grid-template-columns:96px 1fr 34px;gap:6px;align-items:center;font-size:12px;color:var(--ink2);margin:3px 0}
+.mini .bar{height:6px;background:var(--wash);border-radius:3px;overflow:hidden}
+.mini .bar i{display:block;height:100%;border-radius:3px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.scard dl{margin:10px 0 0;font-size:12px;color:var(--ink2)}
+.scard dt{display:inline;color:var(--muted)}.scard dd{display:inline;margin:0}
+.scard dd:after{content:'';display:block}
+.find{display:grid;gap:10px}
+.find div{border-left:3px solid var(--s1);padding:2px 0 2px 12px;color:var(--ink2)}
+.find div b{color:var(--ink)}
+.note{background:var(--wash);border-radius:10px;padding:12px 14px;color:var(--ink2);font-size:14px;margin:12px 0 0}
+.note.warn{border-left:3px solid var(--warn)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{position:sticky;top:0;background:var(--surface);cursor:pointer;color:var(--ink2);font-weight:600;white-space:nowrap}
+th.num,td.num{text-align:right;font-variant-numeric:tabular-nums}
+tr:hover td{background:var(--wash)}
+tr.sel td{background:color-mix(in srgb,var(--s1) 14%,transparent)}
+.scroll{max-height:460px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.treewrap{overflow-x:auto}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+footer{color:var(--muted);font-size:13px;padding:10px 0 40px}
+@media(max-width:640px){.panel{padding:14px}#theme{top:12px;right:12px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+</style>
+</head>
+<body>
+<header class="top wrap" style="position:relative">
+  <button id="theme" aria-label="Cambiar tema claro u oscuro">Tema</button>
+  <h1>Gen Z y <em>The Chosen</em></h1>
+  <p class="lede">Qué los acerca y qué los frena de ir al cine a ver la serie. Filtra por universidad, segmento o respuesta y todo el panel se recalcula.</p>
+  <div class="badge"><i></i>Muestra de 80 casos sintéticos de 4 universidades de Bogotá. Úsala como prueba del método, no como evidencia.</div>
+</header>
+
+<div class="sticky">
+  <div class="wrap">
+    <nav class="tabs" role="tablist" id="tabs"></nav>
+    <div class="filters" id="filters"></div>
+    <div class="chips" id="chips"></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="view" id="v-resumen">
+    <div class="kpis" id="kpis"></div>
+    <div class="panel">
+      <div class="tools">
+        <div>
+          <h2 style="margin:0">¿Cambia la intención de ir al cine si va con una amistad y un resumen?</h2>
+        </div>
+      </div>
+      <div class="tools">
+        <div class="seg" id="distmode" role="group" aria-label="Qué distribución mostrar">
+          <button data-m="base" aria-pressed="true">Intención base</button>
+          <button data-m="con" aria-pressed="false">Con amistad + resumen</button>
+          <button data-m="both" aria-pressed="false">Comparar</button>
+        </div>
+        <button class="btn" id="play">Reproducir cambio</button>
+      </div>
+      <div id="dist"></div>
+    </div>
+    <div class="panel"><h2>Lo que dicen los datos filtrados</h2><p>Se recalcula con cada filtro.</p><div class="find" id="findings"></div></div>
+  </section>
+
+  <section class="view" id="v-segmentos">
+    <div class="panel">
+      <h2>Mapa de las personas encuestadas</h2>
+      <p>Cada forma es una persona; el color y la forma indican su segmento. Cambia los ejes, pasa el cursor sobre un punto o toca la leyenda para filtrar un segmento.</p>
+      <div class="tools">
+        <label>Eje horizontal <select id="sx"></select></label>
+        <label>Eje vertical <select id="sy"></select></label>
+      </div>
+      <div id="scatter"></div>
+      <div class="legend" id="scatterleg"></div>
+    </div>
+    <div class="panel"><h2>Perfil de cada segmento</h2><p>Toca una tarjeta para filtrar. Los promedios son de 1 a 5 y salen de las personas que cumplen los demás filtros.</p><div class="cards" id="segcards"></div>
+      <div class="note warn" id="segnote"></div></div>
+  </section>
+
+  <section class="view" id="v-uplift">
+    <div class="panel">
+      <h2>Una línea por persona: de la intención base a la intención con amistad + resumen</h2>
+      <p>Las líneas que suben muestran personas que se animan más. La línea gruesa es el promedio del grupo filtrado.</p>
+      <div class="tools"><button class="btn pri" id="replay">Reproducir</button></div>
+      <div id="slope"></div>
+    </div>
+    <div class="panel">
+      <h2>Dónde sube más la intención</h2>
+      <p>Compara el promedio base y el promedio con amistad + resumen por grupos. Toca una fila para filtrar.</p>
+      <div class="tools"><label>Agrupar por <select id="gvar"></select></label></div>
+      <div id="groupbars"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-barreras">
+    <div class="panel">
+      <h2>Explora cualquier pregunta de la encuesta</h2>
+      <p>Elige la pregunta y la medida. Toca una barra para filtrar todo el panel por esa respuesta.</p>
+      <div class="tools">
+        <label>Pregunta <select id="bvar"></select></label>
+        <div class="seg" id="bmetric" role="group" aria-label="Medida">
+          <button data-m="n" aria-pressed="true">Casos</button>
+          <button data-m="alta" aria-pressed="false">% alta intención</button>
+          <button data-m="up" aria-pressed="false">Uplift medio</button>
+        </div>
+      </div>
+      <div id="bars"></div>
+    </div>
+    <div class="panel">
+      <h2>Cruce de dos preguntas</h2>
+      <p>Cada celda cruza una respuesta de cada pregunta. Toca una celda para filtrar por ambas.</p>
+      <div class="tools">
+        <label>Filas <select id="hx"></select></label>
+        <label>Columnas <select id="hy"></select></label>
+        <div class="seg" id="hmetric" role="group" aria-label="Medida del cruce">
+          <button data-m="n" aria-pressed="true">Casos</button>
+          <button data-m="alta" aria-pressed="false">% alta intención</button>
+          <button data-m="up" aria-pressed="false">Uplift medio</button>
+        </div>
+      </div>
+      <div class="treewrap"><div id="heat"></div></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-modelo">
+    <div class="panel">
+      <h2>¿Se puede predecir quién irá al cine?</h2>
+      <p>Resultados de la validación cruzada (5 pliegues × 10 repeticiones) con las 80 respuestas. Esta vista no cambia con los filtros porque el modelo se entrenó con toda la muestra.</p>
+      <div class="note warn"><b>Veredicto:</b> no. Los modelos quedan por debajo del azar (AUC 0.5) y de la exactitud de predecir siempre la respuesta más común. Con estos datos ninguna variable explica la intención.</div>
+      <div class="row" style="margin-top:14px">
+        <div><div class="sub" style="margin-bottom:4px">AUC con margen de error (±1 desviación). 0.5 es el azar.</div><div id="auc"></div></div>
+        <div><div class="sub" style="margin-bottom:4px">Exactitud frente a la referencia de acertar siempre con la respuesta más común.</div><div id="acc"></div></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Importancia de variables</h2>
+      <p>Cuánto empeora el AUC al barajar cada variable. Las barras azules superan dos errores estándar; las grises no se distinguen del azar.</p>
+      <div id="imp"></div>
+    </div>
+    <div class="panel">
+      <h2>Árbol de decisión</h2>
+      <p>Toca un nodo para resaltar el camino que lo lleva. El color de cada caja indica el porcentaje de personas con alta intención de ir al cine. En validación cruzada acierta 50% de las veces, menos que la referencia (57%): úsalo para entender la idea, no para decidir.</p>
+      <div class="treewrap"><div id="tree" style="min-width:820px"></div></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-asoc">
+    <div class="panel">
+      <h2>Qué respuestas aparecen juntas</h2>
+      <p>Reglas «si pasa A, suele pasar B» calculadas en vivo con la muestra filtrada. Lift mayor a 1 significa que van juntas más de lo esperable por azar. Son pistas exploratorias: al probar tantas combinaciones, algunas salen altas solo por casualidad.</p>
+      <div class="tools">
+        <label>Mínimo de casos <input type="range" id="minc" min="3" max="15" value="6"> <b id="mincv">6</b></label>
+        <label>Lift mínimo <input type="range" id="minl" min="10" max="30" value="15"> <b id="minlv">1.5</b></label>
+        <label>Resultado <select id="tgt"><option value="any">Cualquier respuesta</option><option value="alta">Alta intención de ir al cine</option><option value="baja">Baja intención de ir al cine</option></select></label>
+      </div>
+      <div id="bubble"></div>
+    </div>
+    <div class="panel">
+      <h2>Reglas encontradas</h2>
+      <p id="rulecount"></p>
+      <div class="scroll"><table id="rules"></table></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-datos">
+    <div class="panel">
+      <h2>Respuestas</h2>
+      <div class="tools">
+        <input type="search" id="q" placeholder="Buscar en las respuestas" aria-label="Buscar">
+        <button class="btn" id="csv">Descargar CSV de lo filtrado</button>
+      </div>
+      <div class="scroll" style="max-height:620px"><table id="tbl"></table></div>
+    </div>
+  </section>
+  <footer>Datos: Encuesta_COmpelta.xlsx (casos sintéticos). Segmentos por K-means, modelos con scikit-learn. Todo el panel funciona sin conexión salvo las tipografías.</footer>
+</main>
+<div id="tip" role="tooltip"></div>
+
+<script>
+const DATA={"rows": [{"id": "SIM-001", "u": "Andes", "ed": "21–23", "ge": "Hombre", "fr": "Dos o tres veces en el año", "c1": "TikTok", "c2": "Creadores o reseñas", "rel": "Nunca había oído hablar de ella", "bar": "Parecía demasiado religiosa para mí", "int": 3, "con": "Tráiler o escena impactante", "ctx": "Episodios clave", "pe": 2, "ci": 4, "pal": "Descuento", "bc": "Preferir verla en casa", "ca": 4, "gr": "4 o más", "seg": "Curiosos atraídos por el tráiler", "pm": 0.617}, {"id": "SIM-002", "u": "Andes", "ed": "18–20", "ge": "Prefiero no responder", "fr": "Una vez cada 2–3 meses", "c1": "TikTok", "c2": "TikTok", "rel": "Nunca había oído hablar de ella", "bar": "Parecía dirigida a personas de otra edad", "int": 3, "con": "Contexto histórico o cultural", "ctx": "Resumen breve", "pe": 3, "ci": 1, "pal": "Sala cercana u horario conveniente", "bc": "No tener interés en la temática", "ca": 2, "gr": "1 persona", "seg": "Interesados que no irían al cine", "pm": 0.148}, {"id": "SIM-003", "u": "Andes", "ed": "21–23", "ge": "Persona no binaria u otra identidad", "fr": "Una vez cada 2–3 meses", "c1": "Instagram", "c2": "TikTok", "rel": "Nunca había oído hablar de ella", "bar": "Parecía demasiado religiosa para mí", "int": 5, "con": "Tráiler o escena impactante", "ctx": "Episodios clave", "pe": 5, "ci": 4, "pal": "Resumen previo", "bc": "Precio, transporte, ubicación u horarios", "ca": 5, "gr": "Solo", "seg": "Fans potenciales", "pm": 0.376}, {"id": "SIM-004", "u": "Andes", "ed": "21–23", "ge": "Prefiero no responder", "fr": "Dos veces al mes o más", "c1": "Amigos o familiares", "c2": "Instagram", "rel": "Había visto clips, pero ningún episodio completo", "bar": "No sabía por dónde empezar", "int": 5, "con": "Contexto histórico o cultural", "ctx": "Ninguno", "pe": 5, "ci": 3, "pal": "Resumen previo", "bc": "Precio, transporte, ubicación u horarios", "ca": 5, "gr": "2–3 personas", "seg": "Fans potenciales", "pm": 0.258}, {"id": "SIM-005", "u": "Andes", "ed": "21–23", "ge": "Prefiero no responder", "fr": "Dos veces al mes o más", "c1": "Amigos o familiares", "c2": "Streaming", "rel": "Había oído el nombre, pero no había visto nada", "bar": "No sabía por dónde empezar", "int": 3, "con": "Reacciones de jóvenes", "ctx": "Episodios clave", "pe": 3, "ci": 1, "pal": "Resumen previo", "bc": "No conocer suficiente la historia", "ca": 3, "gr": "2–3 personas", "seg": "Interesados que no irían al cine", "pm": 0.339}, {"id": "SIM-006", "u": "Andes", "ed": "18–20", "ge": "Hombre", "fr": "Dos veces al mes o más", "c1": "Creadores o reseñas", "c2": "Instagram", "rel": "Nunca había oído hablar de ella", "bar": "No sabía por dónde empezar", "int": 2, "con": "Contexto histórico o cultural", "ctx": "Resumen breve", "pe": 2, "ci": 5, "pal": "Resumen previo", "bc": "No conocer suficiente la historia", "ca": 5, "gr": "2–3 personas", "seg": "Escépticos de la serie, abiertos al cine", "pm": 0.201}, {"id": "SIM-007", "u": "Andes", "ed": "18–20", "ge": "Mujer", "fr": "Dos veces al mes o más", "c1": "Instagram", "c2": "Amigos o familiares", "rel": "Nunca había oído hablar de ella", "bar": "Parecía dirigida a personas de otra edad", "int": 2, "con": "Tráiler o escena impactante", "ctx": "Episodios clave", "pe": 2, "ci": 2, "pal": "Resumen previo", "bc": "Precio, transporte, ubicación u horarios", "ca": 4, "gr": "4 o más", "seg": "Escépticos de la serie, abiertos al cine", "pm": 0.516}, {"id": "SIM-008", "u": "Andes", "ed": "18–20", "ge": "Prefiero no responder", "fr": "Aproximadamente una vez al mes", "c1": "Instagram", "c2": "Creadores o reseñas", "rel": "Nunca había oído hablar de ella", "bar": "No tenía tiempo o preferí contenidos más cortos", "int": 4, "con": "Resumen sin spoilers", "ctx": "Resumen breve", "pe": 3, "ci": 4, "pal": "Descuento", "bc": "No conocer suficiente la historia", "ca": 5, "gr": "4 o más", "seg": "Curiosos atraídos por el tráiler", "pm": 0.624}, {"id": "SIM-009", "u": "Andes", "ed": "18–20", "ge": "Mujer", "fr": "Una vez cada 2–3 meses", "c1": "Instagram", "c2": "TikTok", "rel": "He visto varias temporadas o estoy al día", "bar": "No tenía tiempo o había demasiados episodios", "int": 3, "con": "Resumen sin spoilers", "ctx": "Resumen breve", "pe": 4, "ci": 5, "pal": "Experiencia especial", "bc": "Preferir verla en casa", "ca": 5, "gr": "Solo", "seg": "Fans potenciales", "pm": 0.287}, {"id": "SIM-010", "u": "Andes", "ed": "18–20", "ge": "Mujer", "fr": "Dos veces al mes o más", "c1": "TikTok", "c2": "TikTok", "rel": "Había oído el nombre, pero no había visto nada", "bar": "Parecía dirigida a personas de otra edad", "int": 4, "con": "Historias de personajes y dilemas humanos", "ctx": "Resumen breve", "pe": 3, "ci": 2, "pal": "Plan con amigos", "bc": "Precio, transporte, ubicación u horarios", "ca": 4, "gr": "2–3 personas", "seg": "Interesados que no irían al cine", "pm": 0.421}, {"id": "SIM-011", "u": "Andes", "ed": "24–26", "ge": "Mujer", "fr": "Aproximadamente una vez al mes", "c1": "TikTok", "c2": "Instagram", "rel": "Vi episodios, pero no continué", "bar": "No tenía tiempo o había demasiados episodios", "int": 4, "con": "Resumen sin spoilers", "ctx": "Resumen breve", "pe": 5, "ci": 3, "pal": "Plan con amigos", "bc": "Precio, transporte, ubicación u horarios", "ca": 3, "gr": "4 o más", "seg": "Curiosos atraídos por el tráiler", "pm": 0.699}, {"id": "SIM-012", "u": "Andes", "ed": "18–20", "ge": "Prefiero no responder", "fr": "No fui al cine", "c1": "Amigos o familiares", "c2": "TikTok", "rel": "Nunca había oído hablar de ella", "bar": "No despertó mi interés", "int": 2, "con": "Contexto histórico o cultural", "ctx": "Resumen breve", "pe": 2, "ci": 1, "pal": "Descuento", "bc": "No tener interés en la temática", "ca": 1, "gr": "Solo", "seg": "Interesados que no irían al cine", "pm": 0.46}, {"id": "SIM-013", "u": "Andes", "ed": "21–23", "ge": "Mujer", "fr": "Aproximadamente una vez al mes", "c1": "Creadores o reseñas", "c2": "TikTok", "rel": "Había oído el nombre, pero no había visto nada", "bar": "Parecía demasiado religiosa para mí", "int": 3, "con": "Resumen sin spoilers", "ctx": "Ninguno", "pe": 2, "ci": 4, "pal": "Sala cercana u horario conveniente", "bc": "Precio, transporte, ubicación u horarios", "ca": 5, "gr": "2–3 personas", "seg": "Escépticos de la serie, abiertos al cine", "pm": 0.442}, {"id": "SIM-014", "u": "Andes", "ed": "24–26", "ge": "Prefiero no responder", "fr": "Aproximadamente una vez al mes", "c1": "Creadores o reseñas", "c2": "Creadores o reseñas", "rel": "Nunca había oído hablar de ella", "bar": "Parecía dirigida a personas de otra edad", "int": 4, "con": "Resumen sin spoilers", "ctx": "Episodios clave", "pe": 4, "ci": 4, "pal": "Descuento", "bc": "Precio, transporte, ubicación u horarios", "ca": 5, "gr": "2–3 personas", "seg": "Curiosos atraídos por el tráiler", "pm": 0.268}, {"id": "SIM-015", "u": "Andes", "ed": "18–20", "ge": "Persona no binaria u otra identidad", "fr": "Dos veces al mes o más", "c1": "Creadores o reseñas", "c2": "Streaming", "rel": "Había oído el nombre, pero no había visto nada", "bar": "No tenía tiempo o preferí contenidos más cortos", "int": 3, "con": "Reacciones de jóvenes", "ctx": "Resumen breve", "pe": 3, "ci": 2, "pal": "Descuento", "bc": "Precio, transporte, ubicación u horarios", "ca": 3, "gr": "4 o más", "seg": "Interesados que no irían al cine", "pm": 0.846}, {"id": "SIM-016", "u": "Andes", "ed": "21–23", "ge": "Prefiero no responder", "fr": "No fui al cine", "c1": "TikTok", "c2": "Instagram", "rel": "Nunca había oído hablar de ella", "bar": "No sabía por dónde empezar", "int": 3, "con": "Tráiler o escena impactante", "ctx": "Resumen breve", "pe": 3, "ci": 3, "pal": "Resumen previo", "bc": "No tener interés en la temática", "ca": 4, "gr": "Solo", "seg": "Curiosos atraídos por el tráiler", "pm": 0.369}, {"id": "SIM-017", "u": "Andes", "ed": "21–23", "ge": "Persona no binaria u otra identidad", "fr": "Aproximadamente una vez al mes", "c1": "YouTube", "c2": "Streaming", "rel": "Vi episodios, pero no continué", "bar": "No tenía tiempo o había demasiados episodios", "int": 4, "con": "Historias de personajes y dilemas humanos", "ctx": "No iría aunque tuviera contexto", "pe": 4, "ci": 1, "pal": "Experiencia especial", "bc": "No conocer suficiente la historia", "ca": 2, "gr": "1 persona", "seg": "Interesados que no irían al cine", "pm": 0.54}, {"id": "SIM-018", "u": "Andes", "ed": "21–23", "ge": "Persona no binaria u otra identidad", "fr": "Aproximadamente una vez al mes", "c1": "TikTok", "c2": "TikTok", "rel": "Había oído el nombre, pero no había visto nada", "bar": "Parecía demasiado religiosa para mí", "int": 3, "con": "Reacciones de jóvenes", "ctx": "Episodios clave", "pe": 3, "ci": 4, "pal": "Sala cercana u horario conveniente", "bc": "Precio, transporte, ubicación u horarios", "ca": 5, "gr": "2–3 personas", "seg": "Curiosos atraídos por el tráiler", "pm": 0.311}, {"id": "SIM-019", "u": "Andes", "ed": "18–20", "ge": "Persona no binaria u otra identidad", "fr": "Aproximadamente una vez al mes", "c1": "TikTok", "c2": "Instagram", "rel": "Nunca había oído hablar de ella", "bar": "Parecía demasiado religiosa para mí", "int": 3, "con": "Tráiler o escena impactante", "ctx": "No iría aunque tuviera contexto", "pe": 4, "ci": 1, "pal": "Plan con amigos", "bc": "No conocer suficiente la historia", "ca": 3, "gr": "2–3 personas", "seg": "Interesados que no irían al cine", "pm": 0.463}, {"id": "SIM-020", "u": "Andes", "ed": "18–20", "ge": "Hombre", "fr": "Una vez cada 2–3 meses", "c1": "Instagram", "c2": "TikTok", "rel": "Nunca había oído hablar de ella", "bar": "Parecía demasiado religiosa para mí", "int": 3, "con": "Contexto histórico o cultural", "ctx": "No iría aunque tuviera contexto", "pe": 3, "ci": 3, "pal": "Resumen previo", "bc": "Precio, transporte, ubicación u horarios", "ca": 5, "gr": "1 persona", "seg": "Interesados que no irían al cine", "pm": 0.313}, {"id": "SIM-021", "u": "La Sabana", "ed": "24–26", "ge": "Hombre", "fr": "Una vez cada 2–3 meses", "c1": "Amigos o familiares", "c2": "Creadores o reseñas", "rel": "Nunca había oído hablar de ella", "bar": "No tenía tiempo o preferí contenidos más cortos", "int": 2, "con": "Resumen sin spoilers", "ctx": "Ninguno", "pe": 2, "ci": 4, "pal": "Descuento", "bc": "Preferir verla en casa", "ca": 5, "gr": "1 persona", "seg": "Escépticos de la serie, abiertos al cine", "pm": 0.467}, {"id": "SIM-022", "u": "La Sabana", "ed": "18–20", "ge": "Persona no binaria u otra identidad", "fr": "Una vez cada 2–3 meses", "c1": "Instagram", "c2": "Creadores o reseñas", "rel": "Vi episodios, pero no continué", "bar": "El enfoque religioso no conectó conmigo", "int": 3, "con": "Tráiler o escena impactante", "ctx": "Episodios clave", "pe": 2, "ci": 5, "pal": "Resumen previo", "bc": "No conocer suficiente la historia", "ca": 5, "gr": "2–3 personas", "seg": "Curiosos atraídos por el tráiler", "pm": 0.554}, {"id": "SIM-023", "u": "La Sabana", "ed": "18–20", "ge": "Mujer", "fr": "Una vez cada 2–3 meses", "c1": "TikTok", "c2": "Amigos o familiares", "rel": "Nunca había oído hablar de ella", "bar": "No tenía tiempo o preferí contenidos más cortos", "int": 3, "con": "Resumen sin spoilers", "ctx": "Episodios clave", "pe": 4, "ci": 1, "pal": "Plan con amigos", "bc": "Precio, transporte, ubicación u horarios", "ca": 3, "gr": "2–3 personas", "seg": "Interesados que no irían al cine", "pm": 0.346}, {"id": "SIM-024", "u": "La Sabana", "ed": "18–20", "ge": "Prefiero no responder", "fr": "Dos veces al mes o más", "c1": "TikTok", "c2": "Amigos o familiares", "rel": "Nunca había oído hablar de ella", "bar": "No tenía tiempo o preferí contenidos más cortos", "int": 2, "con": "Contexto histórico o cultural", "ctx": "Una temporada completa", "pe": 1, "ci": 2, "pal": "Plan con amigos", "bc": "No tener con quién ir", "ca": 2, "gr": "2–3 personas", "seg": "Escépticos de la serie, abiertos al cine", "pm": 0.259}, {"id": "SIM-025", "u": "La Sabana", "ed": "21–23", "ge": "Persona no binaria u otra identidad", "fr": "Una vez cada 2–3 meses", "c1": "Amigos o familiares", "c2": "Streaming", "rel": "Vi episodios, pero no continué", "bar": "Preferí otros contenidos", "int": 3, "con": "Tráiler o escena impactante", "ctx": "Resumen breve", "pe": 2, "ci": 4, "pal": "Descuento", "bc": "No conocer suficiente la historia", "ca": 4, "gr": "1 persona", "seg": "Curiosos atraídos por el tráiler", "pm": 0.713}, {"id": "SIM-026", "u": "La Sabana", "ed": "21–23", "ge": "Hombre", "fr": "Dos veces al mes o más", "c1": "TikTok", "c2": "Streaming", "rel": "Nunca había oído hablar de ella", "bar": "Parecía dirigida a personas de otra edad", "int": 3, "con": "Tráiler o escena impactante", "ctx": "Una temporada completa", "pe": 4, "ci": 3, "pal": "Experiencia especial", "bc": "No conocer suficiente la historia", "ca": 5, "gr": "2–3 personas", "seg": "Curiosos atraídos por el tráiler", "pm": 0.301}, {"id": "SIM-027", "u": "La Sabana", "ed": "18–20", "ge": "Hombre", "fr": "Aproximadamente una vez al mes", "c1": "Instagram", "c2": "Amigos o familiares", "rel": "Había oído el nombre, pero no había visto nada", "bar": "No sabía por dónde empezar", "int": 1, "con": "Tráiler o escena impactante", "ctx": "Una temporada completa", "pe": 2, "ci": 3, "pal": "Resumen previo", "bc": "Precio, transporte, ubicación u horarios", "ca": 5, "gr": "2–3 personas", "seg": "Escépticos de la serie, abiertos al cine", "pm": 0.544}, {"id": "SIM-028", "u": "La Sabana", "ed": "18–20", "ge": "Persona no binaria u otra identidad", "fr": "Dos o tres veces en el año", "c1": "TikTok", "c2": "Amigos o familiares", "rel": "Había oído el nombre, pero no había visto nada", "bar": "No tenía tiempo o preferí contenidos más cortos", "int": 4, "con": "Reacciones de jóvenes", "ctx": "Una temporada completa", "pe": 3, "ci": 4, "pal": "Descuento", "bc": "Preferir verla en casa", "ca": 5, "gr": "2–3 personas", "seg": "Curiosos atraídos por el tráiler", "pm": 0.403}, {"id": "SIM-029", "u": "La Sabana", "ed": "18–20", "ge": "Mujer", "fr": "Una vez cada 2–3 meses", "c1": "TikTok", "c2": "Streaming", "rel": "Había oído el nombre, pero no había visto nada", "bar": "No despertó mi interés", "int": 2, "con": "Tráiler o escena impactante", "ctx": "No iría aunque tuviera contexto", "pe": 2, "ci": 4, "pal": "Experiencia especial", "bc": "No conocer suficiente la historia", "ca": 5, "gr": "1 persona", "seg": "Escépticos de la serie, abiertos al cine", "pm": 0.531}, {"id": "SIM-030", "u": "La Sabana", "ed": "21–23", "ge": "Prefiero no responder", "fr": "Aproximadamente una vez al mes", "c1": "Instagram", "c2": "Creadores o reseñas", "rel": "Había visto clips, pero ningún episodio completo", "bar": "No tenía tiempo o preferí contenidos más cortos", "int": 1, "con": "Resumen sin spoilers", "ctx": "Resumen breve", "pe": 1, "ci": 4, "pal": "Plan con amigos", "bc": "Preferir verla en casa", "ca": 4, "gr": "4 o más", "seg": "Escépticos de la serie, abiertos al cine", "pm": 0.523}, {"id": "SIM-031", "u": "La Sabana", "ed": "21–23", "ge": "Mujer", "fr": "Dos o tres veces en el año", "c1": "TikTok", "c2": "Instagram", "rel": "Había visto clips, pero ningún episodio completo", "bar": "No despertó mi interés", "int": 1, "con": "Tráiler o escena impactante", "ctx": "Resumen breve", "pe": 1, "ci": 4, "pal": "Plan con amigos", "bc": "No conocer suficiente la historia", "ca": 4, "gr": "Solo", "seg": "Escépticos de la serie, abiertos al cine", "pm": 0.634}, {"id": "SIM-032", "u": "La Sabana", "ed": "18–20", "ge": "Prefiero no responder", "fr": "Aproximadamente una vez al mes", "c1": "Instagram", "c2": "Streaming", "rel": "Nunca había oído hablar de ella", "bar": "Parecía dirigida a personas de otra edad", "int": 3, "con": "Contexto histórico o cultural", "ctx": "Resumen breve", "pe": 4, "ci": 3, "pal": "Resumen previo", "bc": "Precio, transporte, ubicación u horarios", "ca": 3, "gr": "2–3 personas", "seg": "Interesados que no irían al cine", "pm": 0.188}, {"id": "SIM-033", "u": "La Sabana", "ed": "18–20", "ge": "Mujer", "fr": "Dos veces al mes o más", "c1": "Instagram", "c2": "Amigos o familiares", "rel": "Había oído el nombre, pero no había visto nada", "bar": "Parecía demasiado religiosa para mí", "int": 1, "con": "Contexto histórico o cultural", "ctx": "Episodios clave", "pe": 1, "ci": 3, "pal": "Experiencia especial", "bc": "No conocer suficiente la historia", "ca": 3, "gr": "2–3 personas", "seg": "Escépticos de la serie, abiertos al cine", "pm": 0.416}, {"id": "SIM-034", "u": "La Sabana", "ed": "21–23", "ge": "Persona no binaria u otra identidad", "fr": "Aproximadamente una vez al mes", "c1": "TikTok", "c2": "TikTok", "rel": "Vi episodios, pero no continué", "bar": "Preferí otros contenidos", "int": 4, "con": "Tráiler o escena impactante", "ctx": "No iría aunque tuviera contexto", "pe": 4, "ci": 4, "pal": "Resumen previo", "bc": "Precio, transporte, ubicación u horarios", "ca": 5, "gr": "2–3 personas", "seg": "Curiosos atraídos por el tráiler", "pm": 0.462}, {"id": "SIM-035", "u": "La Sabana", "ed": "21–23", "ge": "Persona no binaria u otra identidad", "fr": "Una vez cada 2–3 meses", "c1": "Instagram", "c2": "Streaming", "rel": "Había oído el nombre, pero no había visto nada", "bar": "No despertó mi interés", "int": 5, "con": "Contexto histórico o cultural", "ctx": "Episodios clave", "pe": 5, "ci": 4, "pal": "Resumen previo", "bc": "No conocer suficiente la historia", "ca": 5, "gr": "2–3 personas", "seg": "Fans potenciales", "pm": 0.355}, {"id": "SIM-036", "u": "La Sabana", "ed": "21–23", "ge": "Mujer", "fr": "Una vez cada 2–3 meses", "c1": "Amigos o familiares", "c2": "TikTok", "rel": "Nunca había oído hablar de ella", "bar": "Parecía demasiado religiosa para mí", "int": 2, "con": "Reacciones de jóvenes", "ctx": "No iría aunque tuviera contexto", "pe": 3, "ci": 1, "pal": "Sala cercana u horario conveniente", "bc": "Preferir verla en casa", "ca": 1, "gr": "2–3 personas", "seg": "Interesados que no irían al cine", "pm": 0.321}, {"id": "SIM-037", "u": "La Sabana", "ed": "21–23", "ge": "Prefiero no responder", "fr": "Aproximadamente una vez al mes", "c1": "TikTok", "c2": "TikTok", "rel": "Había oído el nombre, pero no había visto nada", "bar": "No despertó mi interés", "int": 4, "con": "Tráiler o escena impactante", "ctx": "Resumen breve", "pe": 4, "ci": 1, "pal": "Plan con amigos", "bc": "Precio, transporte, ubicación u horarios", "ca": 2, "gr": "1 persona", "seg": "Interesados que no irían al cine", "pm": 0.705}, {"id": "SIM-038", "u": "La Sabana", "ed": "24–26", "ge": "Hombre", "fr": "Aproximadamente una vez al mes", "c1": "Amigos o familiares", "c2": "Instagram", "rel": "Nunca había oído hablar de ella", "bar": "No sabía por dónde empezar", "int": 2, "con": "Tráiler o escena impactante", "ctx": "No iría aunque tuviera contexto", "pe": 1, "ci": 4, "pal": "Sala cercana u horario conveniente", "bc": "No conocer suficiente la historia", "ca": 5, "gr": "2–3 personas", "seg": "Escépticos de la serie, abiertos al cine", "pm": 0.492}, {"id": "SIM-039", "u": "La Sabana", "ed": "18–20", "ge": "Mujer", "fr": "Una vez cada 2–3 meses", "c1": "Instagram", "c2": "TikTok", "rel": "Nunca había oído hablar de ella", "bar": "Parecía dirigida a personas de otra edad", "int": 3, "con": "Historias de personajes y dilemas humanos", "ctx": "No iría aunque tuviera contexto", "pe": 3, "ci": 1, "pal": "Plan con amigos", "bc": "Preferir verla en casa", "ca": 3, "gr": "2–3 personas", "seg": "Interesados que no irían al cine", "pm": 0.371}, {"id": "SIM-040", "u": "La Sabana", "ed": "18–20", "ge": "Persona no binaria u otra identidad", "fr": "No fui al cine", "c1": "TikTok", "c2": "TikTok", "rel": "Nunca había oído hablar de ella", "bar": "No tenía tiempo o preferí contenidos más cortos", "int": 4, "con": "Historias de personajes y dilemas humanos", "ctx": "Episodios clave", "pe": 3, "ci": 3, "pal": "Experiencia especial", "bc": "No tener interés en la temática", "ca": 5, "gr": "2–3 personas", "seg": "Curiosos atraídos por el tráiler", "pm": 0.386}, {"id": "SIM-041", "u": "Javeriana", "ed": "21–23", "ge": "Prefiero no responder", "fr": "Dos o tres veces en el año", "c1": "TikTok", "c2": "Amigos o familiares", "rel": "Había oído el nombre, pero no había visto nada", "bar": "Parecía dirigida a personas de otra edad", "int": 3, "con": "Reacciones de jóvenes", "ctx": "Ninguno", "pe": 4, "ci": 3, "pal": "Plan con amigos", "bc": "No tener interés en la temática", "ca": 5, "gr": "1 persona", "seg": "Curiosos atraídos por el tráiler", "pm": 0.134}, {"id": "SIM-042", "u": "Javeriana", "ed": "21–23", "ge": "Hombre", "fr": "Dos veces al mes o más", "c1": "Instagram", "c2": "Amigos o familiares", "rel": "Había oído el nombre, pero no había visto nada", "bar": "No despertó mi interés", "int": 4, "con": "Tráiler o escena impactante", "ctx": "No iría aunque tuviera contexto", "pe": 5, "ci": 4, "pal": "Plan con amigos", "bc": "Preferir verla en casa", "ca": 5, "gr": "1 persona", "seg": "Fans potenciales", "pm": 0.348}, {"id": "SIM-043", "u": "Javeriana", "ed": "21–23", "ge": "Mujer", "fr": "Dos veces al mes o más", "c1": "TikTok", "c2": "TikTok", "rel": "Había visto clips, pero ningún episodio completo", "bar": "No tenía tiempo o preferí contenidos más cortos", "int": 3, "con": "Resumen sin spoilers", "ctx": "Una temporada completa", "pe": 3, "ci": 3, "pal": "Sala cercana u horario conveniente", "bc": "Preferir verla en casa", "ca": 4, "gr": "2–3 personas", "seg": "Curiosos atraídos por el tráiler", "pm": 0.469}, {"id": "SIM-044", "u": "Javeriana", "ed": "24–26", "ge": "Mujer", "fr": "Una vez cada 2–3 meses", "c1": "YouTube", "c2": "Amigos o familiares", "rel": "Había visto clips, pero ningún episodio completo", "bar": "Parecía dirigida a personas de otra edad", "int": 5, "con": "Reacciones de jóvenes", "ctx": "Resumen breve", "pe": 5, "ci": 3, "pal": "Resumen previo", "bc": "No conocer suficiente la historia", "ca": 4, "gr": "1 persona", "seg": "Fans potenciales", "pm": 0.501}, {"id": "SIM-045", "u": "Javeriana", "ed": "18–20", "ge": "Persona no binaria u otra identidad", "fr": "Una vez cada 2–3 meses", "c1": "Instagram", "c2": "Instagram", "rel": "Nunca había oído hablar de ella", "bar": "No sabía por dónde empezar", "int": 4, "con": "Contexto histórico o cultural", "ctx": "Ninguno", "pe": 4, "ci": 3, "pal": "Sala cercana u horario conveniente", "bc": "No tener interés en la temática", "ca": 5, "gr": "1 persona", "seg": "Fans potenciales", "pm": 0.29}, {"id": "SIM-046", "u": "Javeriana", "ed": "21–23", "ge": "Prefiero no responder", "fr": "Aproximadamente una vez al mes", "c1": "YouTube", "c2": "TikTok", "rel": "Nunca había oído hablar de ella", "bar": "No tenía tiempo o preferí contenidos más cortos", "int": 3, "con": "Contexto histórico o cultural", "ctx": "Episodios clave", "pe": 3, "ci": 3, "pal": "Resumen previo", "bc": "No tener interés en la temática", "ca": 5, "gr": "Solo", "seg": "Interesados que no irían al cine", "pm": 0.25}, {"id": "SIM-047", "u": "Javeriana", "ed": "21–23", "ge": "Mujer", "fr": "Dos o tres veces en el año", "c1": "Instagram", "c2": "Instagram", "rel": "Nunca había oído hablar de ella", "bar": "Parecía dirigida a personas de otra edad", "int": 4, "con": "Resumen sin spoilers", "ctx": "Episodios clave", "pe": 4, "ci": 2, "pal": "Resumen previo", "bc": "Preferir verla en casa", "ca": 3, "gr": "Solo", "seg": "Interesados que no irían al cine", "pm": 0.537}, {"id": "SIM-048", "u": "Javeriana", "ed": "18–20", "ge": "Persona no binaria u otra identidad", "fr": "Aproximadamente una vez al mes", "c1": "TikTok", "c2": "Instagram", "rel": "Nunca había oído hablar de ella", "bar": "No despertó mi interés", "int": 3, "con": "Historias de personajes y dilemas humanos", "ctx": "Episodios clave", "pe": 3, "ci": 4, "pal": "Plan con amigos", "bc": "No conocer suficiente la historia", "ca": 5, "gr": "2–3 personas", "seg": "Curiosos atraídos por el tráiler", "pm": 0.343}, {"id": "SIM-049", "u": "Javeriana", "ed": "18–20", "ge": "Hombre", "fr": "Aproximadamente una vez al mes", "c1": "Instagram", "c2": "Creadores o reseñas", "rel": "Había oído el nombre, pero no había visto nada", "bar": "No despertó mi interés", "int": 3, "con": "Contexto histórico o cultural", "ctx": "No iría aunque tuviera contexto", "pe": 2, "ci": 5, "pal": "Sala cercana u horario conveniente", "bc": "No tener con quién ir", "ca": 5, "gr": "2–3 personas", "seg": "Escépticos de la serie, abiertos al cine", "pm": 0.404}, {"id": "SIM-050", "u": "Javeriana", "ed": "18–20", "ge": "Mujer", "fr": "Aproximadamente una vez al mes", "c1": "TikTok", "c2": "Amigos o familiares", "rel": "Nunca había oído hablar de ella", "bar": "Parecía demasiado religiosa para mí", "int": 3, "con": "Historias de personajes y dilemas humanos", "ctx": "Una temporada completa", "pe": 2, "ci": 5, "pal": "Resumen previo", "bc": "No tener con quién ir", "ca": 5, "gr": "4 o más", "seg": "Curiosos atraídos por el tráiler", "pm": 0.344}, {"id": "SIM-051", "u": "Javeriana", "ed": "21–23", "ge": "Prefiero no responder", "fr": "Aproximadamente una vez al mes", "c1": "TikTok", "c2": "TikTok", "rel": "Nunca había oído hablar de ella", "bar": "No tenía tiempo o preferí contenidos más cortos", "int": 3, "con": "Tráiler o escena impactante", "ctx": "Resumen breve", "pe": 3, "ci": 5, "pal": "Descuento", "bc": "No tener interés en la temática", "ca": 5, "gr": "Solo", "seg": "Curiosos atraídos por el tráiler", "pm": 0.459}, {"id": "SIM-052", "u": "Javeriana", "ed": "21–23", "ge": "Mujer", "fr": "Aproximadamente una vez al mes", "c1": "Instagram", "c2": "Creadores o reseñas", "rel": "Nunca había oído hablar de ella", "bar": "No despertó mi interés", "int": 3, "con": "Historias de personajes y dilemas humanos", "ctx": "No iría aunque tuviera contexto", "pe": 3, "ci": 2, "pal": "Descuento", "bc": "No tener interés en la temática", "ca": 3, "gr": "1 persona", "seg": "Interesados que no irían al cine", "pm": 0.624}, {"id": "SIM-053", "u": "Javeriana", "ed": "18–20", "ge": "Mujer", "fr": "Una vez cada 2–3 meses", "c1": "TikTok", "c2": "Instagram", "rel": "Nunca había oído hablar de ella", "bar": "No despertó mi interés", "int": 4, "con": "Reacciones de jóvenes", "ctx": "Resumen breve", "pe": 3, "ci": 5, "pal": "Resumen previo", "bc": "Precio, transporte, ubicación u horarios", "ca": 5, "gr": "1 persona", "seg": "Curiosos atraídos por el tráiler", "pm": 0.345}, {"id": "SIM-054", "u": "Javeriana", "ed": "21–23", "ge": "Mujer", "fr": "Aproximadamente una vez al mes", "c1": "Instagram", "c2": "Amigos o familiares", "rel": "Había visto clips, pero ningún episodio completo", "bar": "No tenía tiempo o preferí contenidos más cortos", "int": 2, "con": "Resumen sin spoilers", "ctx": "Resumen breve", "pe": 2, "ci": 5, "pal": "Plan con amigos", "bc": "Precio, transporte, ubicación u horarios", "ca": 5, "gr": "2–3 personas", "seg": "Escépticos de la serie, abiertos al cine", "pm": 0.39}, {"id": "SIM-055", "u": "Javeriana", "ed": "18–20", "ge": "Mujer", "fr": "Una vez cada 2–3 meses", "c1": "Amigos o familiares", "c2": "TikTok", "rel": "Nunca había oído hablar de ella", "bar": "No tenía tiempo o preferí contenidos más cortos", "int": 4, "con": "Contexto histórico o cultural", "ctx": "Resumen breve", "pe": 3, "ci": 5, "pal": "Experiencia especial", "bc": "No tener interés en la temática", "ca": 5, "gr": "4 o más", "seg": "Fans potenciales", "pm": 0.274}, {"id": "SIM-056", "u": "Javeriana", "ed": "18–20", "ge": "Hombre", "fr": "Dos veces al mes o más", "c1": "Amigos o familiares", "c2": "Creadores o reseñas", "rel": "Nunca había oído hablar de ella", "bar": "No despertó mi interés", "int": 4, "con": "Historias de personajes y dilemas humanos", "ctx": "Resumen breve", "pe": 4, "ci": 1, "pal": "Descuento", "bc": "Precio, transporte, ubicación u horarios", "ca": 2, "gr": "1 persona", "seg": "Interesados que no irían al cine", "pm": 0.713}, {"id": "SIM-057", "u": "Javeriana", "ed": "21–23", "ge": "Prefiero no responder", "fr": "Aproximadamente una vez al mes", "c1": "Amigos o familiares", "c2": "TikTok", "rel": "He visto varias temporadas o estoy al día", "bar": "El ritmo no mantuvo mi interés", "int": 5, "con": "Contexto histórico o cultural", "ctx": "Una temporada completa", "pe": 4, "ci": 2, "pal": "Resumen previo", "bc": "No conocer suficiente la historia", "ca": 4, "gr": "2–3 personas", "seg": "Interesados que no irían al cine", "pm": 0.462}, {"id": "SIM-058", "u": "Javeriana", "ed": "24–26", "ge": "Persona no binaria u otra identidad", "fr": "Aproximadamente una vez al mes", "c1": "YouTube", "c2": "TikTok", "rel": "Había oído el nombre, pero no había visto nada", "bar": "Parecía demasiado religiosa para mí", "int": 3, "con": "Contexto histórico o cultural", "ctx": "Ninguno", "pe": 4, "ci": 1, "pal": "Descuento", "bc": "No conocer suficiente la historia", "ca": 2, "gr": "2–3 personas", "seg": "Interesados que no irían al cine", "pm": 0.558}, {"id": "SIM-059", "u": "Javeriana", "ed": "21–23", "ge": "Mujer", "fr": "Aproximadamente una vez al mes", "c1": "Instagram", "c2": "TikTok", "rel": "Nunca había oído hablar de ella", "bar": "No tenía tiempo o preferí contenidos más cortos", "int": 3, "con": "Contexto histórico o cultural", "ctx": "Episodios clave", "pe": 3, "ci": 2, "pal": "Sala cercana u horario conveniente", "bc": "No conocer suficiente la historia", "ca": 2, "gr": "2–3 personas", "seg": "Interesados que no irían al cine", "pm": 0.415}, {"id": "SIM-060", "u": "Javeriana", "ed": "18–20", "ge": "Mujer", "fr": "Dos o tres veces en el año", "c1": "Amigos o familiares", "c2": "Creadores o reseñas", "rel": "Había oído el nombre, pero no había visto nada", "bar": "Parecía dirigida a personas de otra edad", "int": 4, "con": "Resumen sin spoilers", "ctx": "Una temporada completa", "pe": 4, "ci": 2, "pal": "Resumen previo", "bc": "No tener interés en la temática", "ca": 3, "gr": "2–3 personas", "seg": "Interesados que no irían al cine", "pm": 0.354}, {"id": "SIM-061", "u": "Rosario", "ed": "24–26", "ge": "Hombre", "fr": "Una vez cada 2–3 meses", "c1": "Amigos o familiares", "c2": "Instagram", "rel": "Nunca había oído hablar de ella", "bar": "Parecía demasiado religiosa para mí", "int": 1, "con": "Reacciones de jóvenes", "ctx": "Resumen breve", "pe": 1, "ci": 2, "pal": "Sala cercana u horario conveniente", "bc": "Preferir verla en casa", "ca": 2, "gr": "2–3 personas", "seg": "Escépticos de la serie, abiertos al cine", "pm": 0.479}, {"id": "SIM-062", "u": "Rosario", "ed": "21–23", "ge": "Hombre", "fr": "Una vez cada 2–3 meses", "c1": "Instagram", "c2": "Instagram", "rel": "Había oído el nombre, pero no había visto nada", "bar": "Parecía dirigida a personas de otra edad", "int": 3, "con": "Resumen sin spoilers", "ctx": "Episodios clave", "pe": 3, "ci": 2, "pal": "Plan con amigos", "bc": "No tener interés en la temática", "ca": 2, "gr": "2–3 personas", "seg": "Interesados que no irían al cine", "pm": 0.387}, {"id": "SIM-063", "u": "Rosario", "ed": "18–20", "ge": "Hombre", "fr": "Aproximadamente una vez al mes", "c1": "TikTok", "c2": "Streaming", "rel": "Había oído el nombre, pero no había visto nada", "bar": "Parecía demasiado religiosa para mí", "int": 1, "con": "Resumen sin spoilers", "ctx": "Episodios clave", "pe": 2, "ci": 2, "pal": "Sala cercana u horario conveniente", "bc": "No conocer suficiente la historia", "ca": 2, "gr": "1 persona", "seg": "Escépticos de la serie, abiertos al cine", "pm": 0.564}, {"id": "SIM-064", "u": "Rosario", "ed": "24–26", "ge": "Persona no binaria u otra identidad", "fr": "Una vez cada 2–3 meses", "c1": "TikTok", "c2": "Amigos o familiares", "rel": "Nunca había oído hablar de ella", "bar": "No tenía tiempo o preferí contenidos más cortos", "int": 3, "con": "Tráiler o escena impactante", "ctx": "Resumen breve", "pe": 3, "ci": 3, "pal": "Resumen previo", "bc": "No conocer suficiente la historia", "ca": 3, "gr": "2–3 personas", "seg": "Curiosos atraídos por el tráiler", "pm": 0.614}, {"id": "SIM-065", "u": "Rosario", "ed": "18–20", "ge": "Mujer", "fr": "Una vez cada 2–3 meses", "c1": "TikTok", "c2": "Creadores o reseñas", "rel": "Había oído el nombre, pero no había visto nada", "bar": "No tenía tiempo o preferí contenidos más cortos", "int": 2, "con": "Resumen sin spoilers", "ctx": "Resumen breve", "pe": 1, "ci": 4, "pal": "Experiencia especial", "bc": "Preferir verla en casa", "ca": 5, "gr": "1 persona", "seg": "Escépticos de la serie, abiertos al cine", "pm": 0.448}, {"id": "SIM-066", "u": "Rosario", "ed": "21–23", "ge": "Mujer", "fr": "Dos veces al mes o más", "c1": "TikTok", "c2": "Creadores o reseñas", "rel": "Nunca había oído hablar de ella", "bar": "No sabía por dónde empezar", "int": 5, "con": "Contexto histórico o cultural", "ctx": "Episodios clave", "pe": 5, "ci": 3, "pal": "Experiencia especial", "bc": "No tener interés en la temática", "ca": 5, "gr": "2–3 personas", "seg": "Fans potenciales", "pm": 0.193}, {"id": "SIM-067", "u": "Rosario", "ed": "24–26", "ge": "Prefiero no responder", "fr": "Dos veces al mes o más", "c1": "Amigos o familiares", "c2": "Streaming", "rel": "Nunca había oído hablar de ella", "bar": "No sabía por dónde empezar", "int": 4, "con": "Historias de personajes y dilemas humanos", "ctx": "Resumen breve", "pe": 5, "ci": 5, "pal": "Resumen previo", "bc": "No conocer suficiente la historia", "ca": 5, "gr": "4 o más", "seg": "Fans potenciales", "pm": 0.173}, {"id": "SIM-068", "u": "Rosario", "ed": "18–20", "ge": "Mujer", "fr": "Una vez cada 2–3 meses", "c1": "TikTok", "c2": "Streaming", "rel": "He visto varias temporadas o estoy al día", "bar": "El ritmo no mantuvo mi interés", "int": 3, "con": "Contexto histórico o cultural", "ctx": "Resumen breve", "pe": 3, "ci": 3, "pal": "Descuento", "bc": "No tener interés en la temática", "ca": 4, "gr": "2–3 personas", "seg": "Curiosos atraídos por el tráiler", "pm": 0.395}, {"id": "SIM-069", "u": "Rosario", "ed": "24–26", "ge": "Prefiero no responder", "fr": "Aproximadamente una vez al mes", "c1": "Instagram", "c2": "TikTok", "rel": "Había oído el nombre, pero no había visto nada", "bar": "No tenía tiempo o preferí contenidos más cortos", "int": 3, "con": "Contexto histórico o cultural", "ctx": "Resumen breve", "pe": 2, "ci": 3, "pal": "Resumen previo", "bc": "No tener con quién ir", "ca": 4, "gr": "2–3 personas", "seg": "Escépticos de la serie, abiertos al cine", "pm": 0.528}, {"id": "SIM-070", "u": "Rosario", "ed": "18–20", "ge": "Persona no binaria u otra identidad", "fr": "Aproximadamente una vez al mes", "c1": "Instagram", "c2": "Streaming", "rel": "Nunca había oído hablar de ella", "bar": "Parecía demasiado religiosa para mí", "int": 4, "con": "Reacciones de jóvenes", "ctx": "Resumen breve", "pe": 4, "ci": 2, "pal": "Plan con amigos", "bc": "Preferir verla en casa", "ca": 4, "gr": "4 o más", "seg": "Interesados que no irían al cine", "pm": 0.678}, {"id": "SIM-071", "u": "Rosario", "ed": "21–23", "ge": "Prefiero no responder", "fr": "Una vez cada 2–3 meses", "c1": "Amigos o familiares", "c2": "Instagram", "rel": "Nunca había oído hablar de ella", "bar": "No sabía por dónde empezar", "int": 2, "con": "Reacciones de jóvenes", "ctx": "Resumen breve", "pe": 2, "ci": 1, "pal": "Experiencia especial", "bc": "Precio, transporte, ubicación u horarios", "ca": 1, "gr": "Solo", "seg": "Interesados que no irían al cine", "pm": 0.497}, {"id": "SIM-072", "u": "Rosario", "ed": "24–26", "ge": "Mujer", "fr": "Dos veces al mes o más", "c1": "Amigos o familiares", "c2": "Streaming", "rel": "Nunca había oído hablar de ella", "bar": "Parecía dirigida a personas de otra edad", "int": 3, "con": "Historias de personajes y dilemas humanos", "ctx": "Episodios clave", "pe": 3, "ci": 4, "pal": "Descuento", "bc": "No conocer suficiente la historia", "ca": 5, "gr": "4 o más", "seg": "Curiosos atraídos por el tráiler", "pm": 0.308}, {"id": "SIM-073", "u": "Rosario", "ed": "24–26", "ge": "Prefiero no responder", "fr": "Aproximadamente una vez al mes", "c1": "Instagram", "c2": "Amigos o familiares", "rel": "Nunca había oído hablar de ella", "bar": "Parecía dirigida a personas de otra edad", "int": 2, "con": "Tráiler o escena impactante", "ctx": "Resumen breve", "pe": 3, "ci": 4, "pal": "Descuento", "bc": "No tener interés en la temática", "ca": 4, "gr": "Solo", "seg": "Escépticos de la serie, abiertos al cine", "pm": 0.243}, {"id": "SIM-074", "u": "Rosario", "ed": "21–23", "ge": "Prefiero no responder", "fr": "Aproximadamente una vez al mes", "c1": "Amigos o familiares", "c2": "Instagram", "rel": "Nunca había oído hablar de ella", "bar": "No despertó mi interés", "int": 2, "con": "Contexto histórico o cultural", "ctx": "Episodios clave", "pe": 1, "ci": 3, "pal": "Resumen previo", "bc": "No tener con quién ir", "ca": 3, "gr": "1 persona", "seg": "Escépticos de la serie, abiertos al cine", "pm": 0.521}, {"id": "SIM-075", "u": "Rosario", "ed": "24–26", "ge": "Hombre", "fr": "Aproximadamente una vez al mes", "c1": "TikTok", "c2": "Amigos o familiares", "rel": "Nunca había oído hablar de ella", "bar": "Parecía demasiado religiosa para mí", "int": 2, "con": "Tráiler o escena impactante", "ctx": "Episodios clave", "pe": 2, "ci": 2, "pal": "Plan con amigos", "bc": "No tener interés en la temática", "ca": 2, "gr": "4 o más", "seg": "Escépticos de la serie, abiertos al cine", "pm": 0.625}, {"id": "SIM-076", "u": "Rosario", "ed": "18–20", "ge": "Mujer", "fr": "Aproximadamente una vez al mes", "c1": "Amigos o familiares", "c2": "Streaming", "rel": "Había oído el nombre, pero no había visto nada", "bar": "Parecía demasiado religiosa para mí", "int": 4, "con": "Contexto histórico o cultural", "ctx": "Resumen breve", "pe": 5, "ci": 4, "pal": "Resumen previo", "bc": "Precio, transporte, ubicación u horarios", "ca": 5, "gr": "2–3 personas", "seg": "Fans potenciales", "pm": 0.137}, {"id": "SIM-077", "u": "Rosario", "ed": "18–20", "ge": "Persona no binaria u otra identidad", "fr": "Aproximadamente una vez al mes", "c1": "TikTok", "c2": "Creadores o reseñas", "rel": "Nunca había oído hablar de ella", "bar": "Parecía demasiado religiosa para mí", "int": 3, "con": "Contexto histórico o cultural", "ctx": "Resumen breve", "pe": 3, "ci": 4, "pal": "Descuento", "bc": "Precio, transporte, ubicación u horarios", "ca": 5, "gr": "4 o más", "seg": "Curiosos atraídos por el tráiler", "pm": 0.398}, {"id": "SIM-078", "u": "Rosario", "ed": "21–23", "ge": "Hombre", "fr": "Aproximadamente una vez al mes", "c1": "TikTok", "c2": "Streaming", "rel": "Había oído el nombre, pero no había visto nada", "bar": "No despertó mi interés", "int": 2, "con": "Reacciones de jóvenes", "ctx": "Episodios clave", "pe": 2, "ci": 4, "pal": "Plan con amigos", "bc": "No tener interés en la temática", "ca": 5, "gr": "2–3 personas", "seg": "Escépticos de la serie, abiertos al cine", "pm": 0.256}, {"id": "SIM-079", "u": "Rosario", "ed": "21–23", "ge": "Mujer", "fr": "Una vez cada 2–3 meses", "c1": "TikTok", "c2": "Amigos o familiares", "rel": "Nunca había oído hablar de ella", "bar": "No despertó mi interés", "int": 2, "con": "Reacciones de jóvenes", "ctx": "Resumen breve", "pe": 3, "ci": 3, "pal": "Sala cercana u horario conveniente", "bc": "Preferir verla en casa", "ca": 5, "gr": "2–3 personas", "seg": "Curiosos atraídos por el tráiler", "pm": 0.416}, {"id": "SIM-080", "u": "Rosario", "ed": "21–23", "ge": "Hombre", "fr": "Dos veces al mes o más", "c1": "Creadores o reseñas", "c2": "TikTok", "rel": "Había visto clips, pero ningún episodio completo", "bar": "No despertó mi interés", "int": 3, "con": "Reacciones de jóvenes", "ctx": "Resumen breve", "pe": 3, "ci": 5, "pal": "Plan con amigos", "bc": "Preferir verla en casa", "ca": 5, "gr": "1 persona", "seg": "Curiosos atraídos por el tráiler", "pm": 0.436}], "model": {"auc": {"lr": [0.426920634920635, 0.13799118867952115], "rf": [0.4517460317460318, 0.13200023286510684], "tree": [0.46282539682539686, 0.1261125205950783]}, "acc": {"lr": 0.485, "rf": 0.4975, "tree": 0.5025, "base": 0.575}, "imp": [{"v": "Barrera o razón principal", "d": 0.0237, "se": 0.006}, {"v": "Tamaño habitual de grupo", "d": 0.0141, "se": 0.0077}, {"v": "Género", "d": 0.0139, "se": 0.0064}, {"v": "Prob. de ver un episodio", "d": 0.0122, "se": 0.0096}, {"v": "Palanca para ir al cine", "d": 0.0104, "se": 0.0083}, {"v": "Frecuencia de cine", "d": 0.0089, "se": 0.0082}, {"v": "Contenido más atractivo", "d": 0.0079, "se": 0.0085}, {"v": "Barrera para ir al cine", "d": 0.0004, "se": 0.0066}, {"v": "Relación previa con The Chosen", "d": -0.0034, "se": 0.0062}, {"v": "Canal de descubrimiento 1", "d": -0.0074, "se": 0.0044}, {"v": "Interés tras descripción", "d": -0.0116, "se": 0.0024}, {"v": "Edad", "d": -0.0127, "se": 0.0051}, {"v": "Contexto requerido", "d": -0.0146, "se": 0.007}, {"v": "Universidad", "d": -0.0276, "se": 0.0056}], "tree": {"n": 80, "p": 0.425, "q": "Prob. ver episodio ≥ 3", "no": {"n": 26, "p": 0.577, "q": "Género: Prefiero no responder", "no": {"n": 20, "p": 0.7, "q": "Contexto requerido: Episodios clave", "no": {"n": 13, "p": 0.846}, "si": {"n": 7, "p": 0.429}}, "si": {"n": 6, "p": 0.167}}, "si": {"n": 54, "p": 0.352, "q": "Palanca para ir al cine: Descuento", "no": {"n": 42, "p": 0.286, "q": "Barrera o razón principal: No despertó mi interés", "no": {"n": 35, "p": 0.2}, "si": {"n": 7, "p": 0.714}}, "si": {"n": 12, "p": 0.583, "q": "Edad: 18–20", "no": {"n": 6, "p": 0.667}, "si": {"n": 6, "p": 0.5}}}}, "sil": {"2": 0.107, "3": 0.096, "4": 0.086, "5": 0.079, "6": 0.082}, "wil": 1.5738983364691452e-10}};
+const ALL=DATA.rows, MODEL=DATA.model;
+const NS='http://www.w3.org/2000/svg';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+/* ---------- variables ---------- */
+const VARS={seg:'Segmento',u:'Universidad',ed:'Edad',ge:'Género',fr:'Frecuencia de cine',rel:'Relación previa con The Chosen',c1:'Canal de descubrimiento 1',c2:'Canal de descubrimiento 2',bar:'Barrera o razón principal',con:'Contenido más atractivo',ctx:'Contexto requerido',pal:'Palanca para ir al cine',bc:'Barrera para ir al cine',gr:'Tamaño habitual de grupo'};
+const NUMS={int:'Interés tras la descripción',pe:'Prob. de ver un episodio',ci:'Prob. de ir al cine',ca:'Prob. de ir al cine con amistad + resumen'};
+const TOPFILTERS=['u','seg','rel','ed','ge','fr'];
+const ORDER={
+  fr:['No fui al cine','Dos o tres veces en el año','Una vez cada 2–3 meses','Aproximadamente una vez al mes','Dos veces al mes o más'],
+  rel:['Nunca había oído hablar de ella','Había oído el nombre, pero no había visto nada','Había visto clips, pero ningún episodio completo','Vi episodios, pero no continué','He visto varias temporadas o estoy al día'],
+  ed:['18–20','21–23','24–26'], gr:['Solo','1 persona','2–3 personas','4 o más'],
+  ctx:['Ninguno','Resumen breve','Episodios clave','Una temporada completa','No iría aunque tuviera contexto'],
+  seg:['Fans potenciales','Curiosos atraídos por el tráiler','Escépticos de la serie, abiertos al cine','Interesados que no irían al cine']
+};
+const SEGS=ORDER.seg;
+const SEGINFO={
+ 'Fans potenciales':'Interés alto y ganas de ver episodios. Núcleo para embajadores y preventa.',
+ 'Curiosos atraídos por el tráiler':'Interés medio, buena intención de cine. Responden a tráiler y escenas impactantes.',
+ 'Escépticos de la serie, abiertos al cine':'Poco interés en la serie, pero irían al cine. Necesitan resumen y plan social.',
+ 'Interesados que no irían al cine':'Les interesa la serie, pero ninguno llega a 4 de intención de cine.'};
+const SEGCOL={}; SEGS.forEach((s,i)=>SEGCOL[s]=`var(--s${i+1})`);
+const SEGSHAPE=['circle','square','diamond','triangle'];
+const uniq=k=>{const m={};ALL.forEach(r=>m[r[k]]=(m[r[k]]||0)+1);let ks=Object.keys(m);
+  if(ORDER[k])ks=ORDER[k].filter(x=>m[x]!==undefined);else ks.sort((a,b)=>m[b]-m[a]);return ks;};
+const CATS={};Object.keys(VARS).forEach(k=>CATS[k]=uniq(k));
+
+/* ---------- state ---------- */
+const F={}; // var -> Set
+function passes(r,skip){for(const k in F){if(k===skip)continue;if(F[k].size&&!F[k].has(r[k]))return false}return true}
+const rowsExcept=skip=>ALL.filter(r=>passes(r,skip));
+let rows=ALL;
+const mean=(a,f)=>a.length?a.reduce((s,r)=>s+f(r),0)/a.length:NaN;
+const pct=(a,f)=>a.length?a.filter(f).length/a.length:NaN;
+const f1=v=>isNaN(v)?'–':v.toFixed(1), f2=v=>isNaN(v)?'–':v.toFixed(2), fp=v=>isNaN(v)?'–':Math.round(v*100)+'%';
+const sgn=(v,d=2)=>isNaN(v)?'–':(v>=0?'+':'−')+Math.abs(v).toFixed(d);
+function rank(a){const idx=a.map((v,i)=>[v,i]).sort((x,y)=>x[0]-y[0]);const r=Array(a.length);for(let i=0;i<idx.length;){let j=i;while(j+1<idx.length&&idx[j+1][0]===idx[i][0])j++;const av=(i+j)/2+1;for(let k=i;k<=j;k++)r[idx[k][1]]=av;i=j+1}return r}
+function spearman(x,y){if(x.length<3)return NaN;const a=rank(x),b=rank(y),ma=a.reduce((s,v)=>s+v,0)/a.length,mb=b.reduce((s,v)=>s+v,0)/b.length;let n=0,da=0,db=0;for(let i=0;i<a.length;i++){n+=(a[i]-ma)*(b[i]-mb);da+=(a[i]-ma)**2;db+=(b[i]-mb)**2}return n/Math.sqrt(da*db)}
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return ((h>>>0)%1000)/1000}
+
+/* ---------- animation engine ---------- */
+const running=new Set();let loopOn=false;
+const ease=t=>1-Math.pow(1-t,3);
+function loop(now){
+  for(const j of [...running]){
+    const t=Math.max(0,Math.min(1,(now-j.t0)/j.dur)),e=ease(t);
+    j.apply(j.from.map((f,i)=>f+(j.to[i]-f)*e));
+    if(t>=1)running.delete(j);
+  }
+  if(running.size)requestAnimationFrame(loop);else loopOn=false;
+}
+function run(el,from,to,apply,dur=650){
+  if(el.__job)running.delete(el.__job);
+  if(reduce||dur===0){apply(to);return}
+  const j={from,to,apply,dur,t0:performance.now()};el.__job=j;running.add(j);
+  if(!loopOn){loopOn=true;requestAnimationFrame(loop)}
+}
+function el(tag,attrs={},parent,text){
+  const e=document.createElementNS(NS,tag);
+  for(const k in attrs)e.setAttribute(k,attrs[k]);
+  if(text!==undefined)e.textContent=text;
+  if(parent)parent.appendChild(e);return e;
+}
+function h(tag,attrs={},parent,text){
+  const e=document.createElement(tag);
+  for(const k in attrs){if(k==='class')e.className=attrs[k];else e.setAttribute(k,attrs[k])}
+  if(text!==undefined)e.textContent=text;if(parent)parent.appendChild(e);return e;
+}
+// set numeric attrs with tween; non-numeric directly
+function setA(e,attrs,anim=true,from=null){
+  const isNew=e.__new; if(isNew){if(from)for(const k in from)e.setAttribute(k,from[k]);e.__new=false}
+  const nk=[],fv=[],tv=[];
+  for(const k in attrs){const v=attrs[k];
+    if(typeof v==='number'&&e.hasAttribute(k)&&anim&&(!isNew||from)){nk.push(k);fv.push(parseFloat(e.getAttribute(k)));tv.push(v)}
+    else e.setAttribute(k,v)}
+  if(nk.length)run(e,fv,tv,vals=>nk.forEach((k,i)=>e.setAttribute(k,vals[i])));
+}
+function layer(parent){
+  const m=new Map();
+  return {get(key,tag,attrs={}){let e=m.get(key);if(!e){e=el(tag,attrs,parent);e.__new=true;m.set(key,e)}e.__seen=true;return e},
+    sweep(){for(const [k,e] of m){if(!e.__seen){if(e.__job)running.delete(e.__job);e.remove();m.delete(k)}e.__seen=false}},
+    clear(){for(const [k,e] of m){e.remove()}m.clear()}};
+}
+// move a <g> to x,y with tween
+function moveG(g,x,y,anim=true){
+  const apply=v=>g.setAttribute('transform',`translate(${v[0]},${v[1]})`);
+  if(g.__pos&&anim){run(g,g.__pos,[x,y],v=>{g.__pos=v;apply(v)})}else{g.__pos=[x,y];apply([x,y])}
+  g.__pos=g.__pos||[x,y];
+}
+const wOf=c=>Math.max(300,Math.floor(c.clientWidth||600));
+
+/* ---------- tooltip ---------- */
+const tipEl=$('#tip');
+function tip(ev,title,lines){
+  tipEl.replaceChildren();
+  if(title){h('b',{},tipEl,title)}
+  (lines||[]).forEach(([a,b])=>{const d=h('div',{class:'r'},tipEl);h('span',{},d,a);if(b!==undefined&&b!==null)h('span',{},d,String(b))});
+  tipEl.style.opacity=1;moveTip(ev);
+}
+function moveTip(ev){const pad=14,w=tipEl.offsetWidth,hh=tipEl.offsetHeight;let x=ev.clientX+pad,y=ev.clientY+pad;if(x+w>innerWidth-8)x=ev.clientX-w-pad;if(y+hh>innerHeight-8)y=ev.clientY-hh-pad;tipEl.style.left=x+'px';tipEl.style.top=y+'px'}
+function untip(){tipEl.style.opacity=0}
+function hover(node,title,linesFn){
+  node.addEventListener('pointermove',ev=>{if(tipEl.style.opacity!=='1'||node.__t!==1){node.__t=1;tip(ev,title(),linesFn())}else moveTip(ev)});
+  node.addEventListener('pointerleave',()=>{node.__t=0;untip()});
+  node.addEventListener('focus',()=>{const r=node.getBoundingClientRect();tip({clientX:r.left+r.width/2,clientY:r.top},title(),linesFn())});
+  node.addEventListener('blur',untip);
+}
+
+/* ---------- filters UI ---------- */
+function buildFilters(){
+  const box=$('#filters');box.replaceChildren();
+  TOPFILTERS.forEach(k=>{
+    const d=h('details',{class:'ms','data-k':k},box);
+    const s=h('summary',{},d);h('span',{class:'lbl'},s,VARS[k]);h('b',{style:'display:none'},s,'0');
+    const menu=h('div',{class:'menu'},d);
+    CATS[k].forEach(v=>{
+      const l=h('label',{},menu);const c=h('input',{type:'checkbox'},l);c.value=v;
+      h('span',{},l,v);h('span',{class:'n'},l,String(ALL.filter(r=>r[k]===v).length));
+      c.addEventListener('change',()=>{toggleFilter(k,v,c.checked)});
+    });
+  });
+  h('button',{class:'ghost',id:'clear'},box,'Limpiar filtros').addEventListener('click',()=>{for(const k in F)delete F[k];update()});
+  const c=h('div',{class:'count'},box);c.id='cnt';
+}
+document.addEventListener('click',e=>{$$('details.ms[open]').forEach(d=>{if(!d.contains(e.target))d.open=false})});
+function toggleFilter(k,v,on){
+  F[k]=F[k]||new Set();
+  if(on===undefined)on=!F[k].has(v);
+  on?F[k].add(v):F[k].delete(v);
+  if(!F[k].size)delete F[k];
+  update();
+}
+function setFilter(k,vals){F[k]=new Set(vals);update()}
+function syncFilters(){
+  $$('details.ms').forEach(d=>{const k=d.dataset.k,n=F[k]?F[k].size:0,b=$('summary b',d);b.style.display=n?'':'none';b.textContent=n;
+    $$('input',d).forEach(c=>c.checked=!!(F[k]&&F[k].has(c.value)))});
+  const chips=$('#chips');chips.replaceChildren();
+  for(const k in F)F[k].forEach(v=>{const c=h('span',{class:'chip'},chips,`${VARS[k]}: ${v}`);const b=h('button',{'aria-label':'Quitar filtro'},c,'×');b.addEventListener('click',()=>toggleFilter(k,v,false))});
+  $('#cnt').replaceChildren();const c=$('#cnt');h('b',{},c,String(rows.length));c.append(` de ${ALL.length} respuestas`);
+  $('#clear').style.display=Object.keys(F).length?'':'none';
+}
+
+/* ---------- tabs ---------- */
+const VIEWS=[['resumen','Resumen'],['segmentos','Segmentos'],['uplift','Uplift'],['barreras','Barreras y canales'],['modelo','Modelo y árbol'],['asoc','Asociaciones'],['datos','Datos']];
+let cur='resumen';const rendered={};
+function buildTabs(){const t=$('#tabs');VIEWS.forEach(([id,n])=>{const b=h('button',{role:'tab','data-v':id,'aria-selected':id===cur},t,n);b.addEventListener('click',()=>show(id))})}
+function show(id){
+  cur=id;history.replaceState(null,'','#'+id);untip();
+  $$('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===id));
+  $$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+id));
+  renderView(id,true);
+}
+function renderView(id,first){const f=R[id];if(f)f(!!first&&!rendered[id]);rendered[id]=true}
+function update(){rows=rowsExcept(null);syncFilters();renderView(cur,false)}
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(R[cur])R[cur](false,true)},150)});
+
+/* =========================================================
+   RESUMEN
+   ========================================================= */
+let distMode='base';
+function countUp(node,val,fmt){const from=node.__v??0;node.__v=val;if(isNaN(val)){node.textContent='–';return}
+  run(node,[from],[val],v=>node.textContent=fmt(v[0]),700)}
+function kpis(){
+  const box=$('#kpis');
+  if(!box.children.length){[['n','Respuestas en el filtro'],['m','Intención de cine media (1-5)'],['a0','Alta intención de cine (4-5)'],['a1','Alta intención con amistad + resumen'],['u','Aumento medio de la intención']].forEach(([k,l],i)=>{const d=h('div',{class:'kpi'+(i>=3?' hl':'')},box);h('div',{class:'v',id:'k-'+k},d,'0');h('div',{class:'l'},d,l)})}
+  countUp($('#k-n'),rows.length,v=>Math.round(v));
+  countUp($('#k-m'),mean(rows,r=>r.ci),v=>v.toFixed(2));
+  countUp($('#k-a0'),pct(rows,r=>r.ci>=4)*100,v=>Math.round(v)+'%');
+  countUp($('#k-a1'),pct(rows,r=>r.ca>=4)*100,v=>Math.round(v)+'%');
+  countUp($('#k-u'),mean(rows,r=>r.ca-r.ci),v=>'+'+v.toFixed(2));
+}
+const dist={};
+function distChart(animate,resize){
+  const c=$('#dist');
+  if(!dist.svg||resize){c.replaceChildren();dist.svg=el('svg',{},null);c.appendChild(dist.svg);dist.L=layer(dist.svg)}
+  const W=wOf(c),H=Math.min(380,Math.max(280,W*.5));dist.svg.setAttribute('width',W);dist.svg.setAttribute('height',H);dist.svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const m={l:44,r:16,t:36,b:52},iw=W-m.l-m.r,ih=H-m.t-m.b,L=dist.L;
+  const b=[1,2,3,4,5].map(s=>pct(rows,r=>r.ci===s)||0),a=[1,2,3,4,5].map(s=>pct(rows,r=>r.ca===s)||0);
+  const maxv=Math.max(.5,Math.ceil(Math.max(...b,...a)*10)/10+.05),y=v=>m.t+ih-v/maxv*ih;
+  const anim=!resize;
+  // grid
+  for(let i=0;i<=4;i++){const v=maxv*i/4,g=L.get('g'+i,'line',{class:'grid'});setA(g,{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v)},anim);
+    const t=L.get('gt'+i,'text',{'text-anchor':'end'});setA(t,{x:m.l-8,y:y(v)+4},anim);t.textContent=Math.round(v*100)+'%'}
+  const bw=iw/5,mode=distMode;
+  const caps=['Nada probable','Poco probable','Neutral','Probable','Muy probable'];
+  // alta region
+  const reg=L.get('reg','rect',{rx:8,fill:'var(--s1)','fill-opacity':.07});
+  setA(reg,{x:m.l+bw*3+4,y:m.t-24,width:bw*2-8,height:ih+24},anim);
+  const rt=L.get('regt','text',{'text-anchor':'middle',class:'t1',style:'font-weight:600;font-size:13px'});
+  setA(rt,{x:m.l+bw*4,y:m.t-8},anim);
+  const aB=b[3]+b[4],aA=a[3]+a[4];
+  rt.textContent=mode==='base'?`Alta intención: ${fp(aB)}`:mode==='con'?`Alta intención: ${fp(aA)}`:`Alta intención: ${fp(aB)} → ${fp(aA)}`;
+  [1,2,3,4,5].forEach((s,i)=>{
+    const cx=m.l+bw*i+bw/2;
+    const wide=Math.min(bw*.62,64),thin=Math.min(bw*.36,38);
+    [['b',b[i],'var(--base)','Intención base'],['a',a[i],'var(--s1)','Con amistad + resumen']].forEach(([k,v,col,name],j)=>{
+      const vis=mode==='both'||(mode==='base'&&k==='b')||(mode==='con'&&k==='a');
+      const w=mode==='both'?thin:wide,x=mode==='both'?cx+(j?2:-thin-2):cx-wide/2;
+      const hh=vis?ih*v/maxv:0,yy=m.t+ih-hh;
+      const r=L.get(k+i,'rect',{fill:col,rx:4,class:'hit',tabindex:0});
+      setA(r,{x,width:w,y:yy,height:hh,opacity:vis?1:0},anim,{x,width:w,y:m.t+ih,height:0,opacity:0});
+      if(!r.__h){r.__h=1;hover(r,()=>`Respuesta ${s}: ${caps[i]}`,()=>[[name,fp(r.__v)],['Personas',Math.round(r.__v*rows.length)]])}
+      r.__v=v;
+      const t=L.get('v'+k+i,'text',{'text-anchor':'middle',class:'t1',style:'font-weight:600'});
+      setA(t,{x:x+w/2,y:yy-6,opacity:vis&&v>0?1:0},anim,{x:x+w/2,y:m.t+ih,opacity:0});t.textContent=fp(v);
+    });
+    const xl=L.get('xl'+i,'text',{'text-anchor':'middle',class:'t1',style:'font-weight:600;font-size:14px'});setA(xl,{x:cx,y:H-m.b+22},anim);xl.textContent=s;
+    const xc=L.get('xc'+i,'text',{'text-anchor':'middle'});setA(xc,{x:cx,y:H-m.b+38},anim);xc.textContent=bw>90?caps[i]:'';
+  });
+  L.sweep();
+}
+function findings(){
+  const box=$('#findings');box.replaceChildren();
+  if(rows.length<3){h('div',{class:'empty'},box,'Hay muy pocas respuestas con estos filtros. Quita alguno para ver resultados.');return}
+  const up=mean(rows,r=>r.ca-r.ci),better=pct(rows,r=>r.ca>r.ci),worse=pct(rows,r=>r.ca<r.ci);
+  const rho=spearman(rows.map(r=>r.int),rows.map(r=>r.ci));
+  const top=k=>{const m={};rows.forEach(r=>m[r[k]]=(m[r[k]]||0)+1);const e=Object.entries(m).sort((a,b)=>b[1]-a[1])[0];return e?`${e[0]} (${Math.round(e[1]/rows.length*100)}%)`:'–'};
+  const add=html=>{const d=h('div',{},box);html.forEach(p=>{if(p.b){h('b',{},d,p.b)}else d.append(p)})};
+  add([{b:`La intención sube ${sgn(up)} puntos`},` con amistad y resumen: pasa de ${f2(mean(rows,r=>r.ci))} a ${f2(mean(rows,r=>r.ca))}. ${fp(better)} de las personas mejora y ${fp(worse)} empeora.`]);
+  add([{b:'La serie y la sala no van de la mano.'},` La correlación entre interés en la serie e intención de cine es ${f2(rho)} (0 = nada de relación).`]);
+  add([{b:'Barrera más frecuente frente a la serie: '},top('bar')+'.']);
+  add([{b:'Barrera más frecuente para ir al cine: '},top('bc')+'.']);
+  add([{b:'Canal principal de descubrimiento: '},top('c1')+'. ',{b:'Palanca más citada: '},top('pal')+'.']);
+}
+R={};
+R.resumen=(first,resize)=>{kpis();distChart(first,resize);findings();
+  if(first&&!reduce){setTimeout(()=>{if(cur!=='resumen')return;setMode('con')},2600)}};
+function setMode(m){distMode=m;$$('#distmode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));distChart(true,false)}
+$$('#distmode button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m)));
+$('#play').addEventListener('click',()=>{setMode('base');setTimeout(()=>setMode('con'),900);setTimeout(()=>setMode('both'),2800)});
+
+/* =========================================================
+   SEGMENTOS
+   ========================================================= */
+const NUMKEYS=Object.keys(NUMS);
+function shapeEl(g,i){const col=SEGCOL[SEGS[i]];
+  if(i===0)el('circle',{r:7,fill:col},g);else if(i===1)el('rect',{x:-6,y:-6,width:12,height:12,rx:2,fill:col},g);
+  else if(i===2)el('polygon',{points:'0,-9 9,0 0,9 -9,0',fill:col},g);else el('polygon',{points:'0,-9 9,7 -9,7',fill:col},g);
+  g.lastChild.setAttribute('stroke','var(--surface)');g.lastChild.setAttribute('stroke-width',1.5)}
+const sc={};
+function scatter(first,resize){
+  const c=$('#scatter');
+  if(!sc.svg||resize){c.replaceChildren();sc.svg=el('svg',{},null);c.appendChild(sc.svg);sc.L=layer(sc.svg);sc.pts=new Map()}
+  const W=wOf(c),H=Math.min(480,Math.max(320,W*.62)),m={l:54,r:18,t:14,b:54},iw=W-m.l-m.r,ih=H-m.t-m.b;
+  sc.svg.setAttribute('width',W);sc.svg.setAttribute('height',H);sc.svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const xk=$('#sx').value,yk=$('#sy').value,anim=!resize;
+  const X=v=>m.l+(v-.5)/5*iw,Y=v=>m.t+ih-(v-.5)/5*ih,L=sc.L;
+  for(let v=1;v<=5;v++){
+    const gx=L.get('gx'+v,'line',{class:'grid'});setA(gx,{x1:X(v),x2:X(v),y1:m.t,y2:m.t+ih},false);
+    const gy=L.get('gy'+v,'line',{class:'grid'});setA(gy,{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v)},false);
+    const tx=L.get('tx'+v,'text',{'text-anchor':'middle'});setA(tx,{x:X(v),y:m.t+ih+18},false);tx.textContent=v;
+    const ty=L.get('ty'+v,'text',{'text-anchor':'end'});setA(ty,{x:m.l-10,y:Y(v)+4},false);ty.textContent=v;
+  }
+  const lx=L.get('lx','text',{'text-anchor':'middle',class:'t1'});setA(lx,{x:m.l+iw/2,y:H-8},false);lx.textContent=NUMS[xk]+' (1 a 5)';
+  const ly=L.get('ly','text',{'text-anchor':'middle',class:'t1',transform:`rotate(-90)`});setA(ly,{x:-(m.t+ih/2),y:14},false);ly.textContent=NUMS[yk]+' (1 a 5)';
+  const segOn=F.seg;
+  ALL.forEach(r=>{
+    let g=sc.pts.get(r.id);
+    if(!g){g=el('g',{class:'hit',tabindex:0},sc.svg);sc.pts.set(r.id,g);shapeEl(g,SEGS.indexOf(r.seg));
+      hover(g,()=>r.id+' · '+r.u,()=>[['Segmento',r.seg],[NUMS[xk],r[xk]],[NUMS[yk],r[yk]],['Género',r.ge],['Relación con la serie',r.rel]])}
+    const jx=(hash(r.id+'x')-.5)*.5,jy=(hash(r.id+'y')-.5)*.5;
+    moveG(g,X(r[xk]+jx),Y(r[yk]+jy),anim&&!first);
+    const on=passes(r,null);
+    g.style.opacity=on?1:.1;g.style.transition='opacity .4s';g.style.pointerEvents=on?'auto':'none';
+  });
+  sc.pts.forEach(g=>sc.svg.appendChild(g));
+  L.sweep();
+}
+function scatterLegend(){
+  const lg=$('#scatterleg');lg.replaceChildren();
+  SEGS.forEach((s,i)=>{const b=h('button',{class:F.seg&&!F.seg.has(s)?'off':''},lg);const sv=el('svg',{viewBox:'-10 -10 20 20'},b);const g=el('g',{},sv);shapeEl(g,i);b.append(s);b.addEventListener('click',()=>toggleFilter('seg',s))});
+}
+function segCards(){
+  const box=$('#segcards');box.replaceChildren();
+  const base=rowsExcept('seg');
+  SEGS.forEach((s,i)=>{
+    const rs=base.filter(r=>r.seg===s),n=rs.length;
+    const card=h('div',{class:'scard'+(F.seg&&F.seg.has(s)?' active':''),role:'button',tabindex:0},box);
+    card.style.borderTop=`4px solid ${SEGCOL[s]}`;
+    const t=h('h3',{},card);h('span',{class:'big'},t,String(n));const sv=el('svg',{viewBox:'-10 -10 20 20',width:16,height:16},null);t.appendChild(sv);const g=el('g',{},sv);shapeEl(g,i);t.append(s);
+    h('p',{},card,SEGINFO[s]);
+    [['Interés',m=>mean(rs,r=>r.int)],['Ver episodio',m=>mean(rs,r=>r.pe)],['Ir al cine',m=>mean(rs,r=>r.ci)],['Cine con amistad',m=>mean(rs,r=>r.ca)]].forEach(([l,f])=>{
+      const v=f(),d=h('div',{class:'mini'},card);h('span',{},d,l);const bar=h('span',{class:'bar'},d);const fill=h('i',{},bar);fill.style.background=SEGCOL[s];fill.style.width='0%';requestAnimationFrame(()=>requestAnimationFrame(()=>fill.style.width=(isNaN(v)?0:v/5*100)+'%'));h('span',{style:'text-align:right;color:var(--ink)'},d,f1(v))});
+    const top=k=>{const m={};rs.forEach(r=>m[r[k]]=(m[r[k]]||0)+1);const e=Object.entries(m).sort((a,b)=>b[1]-a[1])[0];return e?e[0]:'–'};
+    const dl=h('dl',{},card);
+    [['Alta intención: ',fp(pct(rs,r=>r.ci>=4))],['Canal: ',top('c1')],['Atrae: ',top('con')],['Palanca: ',top('pal')],['Barrera al cine: ',top('bc')]].forEach(([a,b])=>{h('dt',{},dl,a);h('dd',{},dl,b)});
+    const go=()=>toggleFilter('seg',s);card.addEventListener('click',go);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+  });
+  $('#segnote').textContent='Los segmentos salen de un K-means con 4 grupos y la separación entre ellos es débil (silueta '+MODEL.sil['4']+'). Tómalos como hipótesis de perfiles; los nombres son una interpretación del equipo.';
+}
+['sx','sy'].forEach((id,i)=>{const s=$('#'+id);NUMKEYS.forEach(k=>{const o=h('option',{value:k},s,NUMS[k])});s.value=i?'ci':'int';s.addEventListener('change',()=>scatter(false,false))});
+R.segmentos=(first,resize)=>{scatter(first,resize);scatterLegend();if(!resize)segCards()};
+
+/* =========================================================
+   UPLIFT
+   ========================================================= */
+const sl={};
+function slope(first,resize,replay){
+  const c=$('#slope');
+  if(!sl.svg||resize){c.replaceChildren();sl.svg=el('svg',{},null);c.appendChild(sl.svg);sl.L=layer(sl.svg);sl.lines=new Map()}
+  const W=wOf(c),H=Math.min(520,Math.max(380,W*.55)),m={l:70,r:90,t:30,b:30},xa=m.l+Math.min(120,W*.14),xb=W-m.r-Math.min(120,W*.14);
+  sl.svg.setAttribute('width',W);sl.svg.setAttribute('height',H);sl.svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const ih=H-m.t-m.b,Y=v=>m.t+ih-(v-.5)/5*ih,L=sl.L;
+  for(let v=1;v<=5;v++){const g=L.get('g'+v,'line',{class:'grid'});setA(g,{x1:xa-30,x2:xb+30,y1:Y(v),y2:Y(v)},false);
+    const t=L.get('t'+v,'text',{'text-anchor':'end'});setA(t,{x:xa-40,y:Y(v)+4},false);t.textContent=v}
+  const ha=L.get('ha','text',{'text-anchor':'middle',class:'t1',style:'font-weight:600'});setA(ha,{x:xa,y:16},false);ha.textContent='Intención base';
+  const hb=L.get('hb','text',{'text-anchor':'middle',class:'t1',style:'font-weight:600'});setA(hb,{x:xb,y:16},false);hb.textContent='Con amistad + resumen';
+  ALL.forEach(r=>{
+    let ln=sl.lines.get(r.id);
+    if(!ln){ln=el('line',{'stroke-width':1.6,'stroke-linecap':'round',class:'hit'},sl.svg);sl.lines.set(r.id,ln);
+      hover(ln,()=>r.id+' · '+r.seg,()=>[['Base → con amistad + resumen',r.ci+' → '+r.ca],['Universidad',r.u]]);
+      ln.addEventListener('pointerenter',()=>{ln.setAttribute('stroke-width',4);ln.style.opacity=1;sl.svg.appendChild(ln)});
+      ln.addEventListener('pointerleave',()=>{ln.setAttribute('stroke-width',1.6);ln.style.opacity=ln.__on?.5:.05})}
+    const j=(hash(r.id+'s')-.5)*.28,y1=Y(r.ci+j),y2=Y(r.ca+j),on=passes(r,null);ln.__on=on;
+    ln.setAttribute('x1',xa);ln.setAttribute('x2',xb);ln.setAttribute('y1',y1);ln.setAttribute('stroke',SEGCOL[r.seg]);
+    ln.style.opacity=on?.5:.05;ln.style.pointerEvents=on?'auto':'none';
+    const cur=ln.hasAttribute('y2')&&!replay?parseFloat(ln.getAttribute('y2')):y1;
+    ln.setAttribute('y2',cur);
+    if(replay||first){ln.setAttribute('y2',y1);run(ln,[y1],[y2],v=>ln.setAttribute('y2',v[0]),1400)}
+    else run(ln,[cur],[y2],v=>ln.setAttribute('y2',v[0]),600);
+    if(!ln.hasAttribute('data-d')){ln.setAttribute('data-d',1)}
+  });
+  // mean line
+  const sel=rows;if(sel.length){
+    const mb=mean(sel,r=>r.ci),ma=mean(sel,r=>r.ca);
+    const ml=L.get('ml','line',{stroke:'var(--ink)','stroke-width':4,'stroke-linecap':'round'});
+    ml.setAttribute('x1',xa);ml.setAttribute('x2',xb);
+    const fy1=ml.hasAttribute('y1')?parseFloat(ml.getAttribute('y1')):Y(mb),fy2=ml.hasAttribute('y2')&&!replay&&!first?parseFloat(ml.getAttribute('y2')):Y(mb);
+    ml.setAttribute('y1',fy1);ml.setAttribute('y2',fy2);
+    run(ml,[fy1,fy2],[Y(mb),Y(ma)],v=>{ml.setAttribute('y1',v[0]);ml.setAttribute('y2',v[1])},(replay||first)?1400:600);
+    const la=L.get('la','text',{'text-anchor':'end',class:'t1',style:'font-weight:700'});setA(la,{x:xa-8,y:Y(mb)-8},true);la.textContent=f2(mb);
+    const lb=L.get('lb','text',{'text-anchor':'start',class:'t1',style:'font-weight:700'});setA(lb,{x:xb+8,y:Y(ma)+4},true);lb.textContent=f2(ma);
+    const lu=L.get('lu','text',{'text-anchor':'start',style:'font-weight:600;fill:var(--s1)'});setA(lu,{x:xb+8,y:Y(ma)+20},true);lu.textContent=sgn(ma-mb);
+  }else{['ml','la','lb','lu'].forEach(k=>{});}
+  sl.svg.appendChild(sl.L.get('ml','line'));
+  L.sweep();
+}
+const gb={};
+function groupbars(first,resize){
+  const c=$('#groupbars'),k=$('#gvar').value;
+  if(!gb.svg||resize){c.replaceChildren();gb.svg=el('svg',{},null);c.appendChild(gb.svg);gb.L=layer(gb.svg)}
+  const W=wOf(c),L=gb.L;
+  const data=CATS[k].map(v=>{const rs=rows.filter(r=>r[k]===v);return {v,n:rs.length,b:mean(rs,r=>r.ci),a:mean(rs,r=>r.ca)}}).filter(d=>d.n>0);
+  data.forEach(d=>d.u=d.a-d.b);data.sort((x,y)=>y.u-x.u);
+  const lw=Math.min(280,W*.38),rh=44,m={t:6},H=Math.max(60,data.length*rh+m.t+22),bx=lw+10,bw=W-bx-80;
+  gb.svg.setAttribute('width',W);gb.svg.setAttribute('height',H);gb.svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const X=v=>bx+v/5*bw;
+  for(let v=0;v<=5;v++){const g=L.get('gx'+v,'line',{class:'grid'});setA(g,{x1:X(v),x2:X(v),y1:m.t,y2:H-18},false);const t=L.get('tx'+v,'text',{'text-anchor':'middle'});setA(t,{x:X(v),y:H-4},false);t.textContent=v}
+  data.forEach((d,i)=>{
+    const y=m.t+i*rh;
+    const lab=L.get('l'+d.v,'text',{class:'t1',style:'font-size:13px'});setA(lab,{x:0,y:y+20},true);
+    let tx=d.v;if(tx.length>(lw/6.6)|0)tx=tx.slice(0,(lw/6.6)|0)-1>0?tx.slice(0,((lw/6.6)|0)-1)+'…':tx;lab.textContent=tx;
+    const sub=L.get('s'+d.v,'text',{style:'font-size:11px'});setA(sub,{x:0,y:y+34},true);sub.textContent=d.n+' personas';
+    [['b',d.b,'var(--base)',6],['a',d.a,'var(--s1)',22]].forEach(([kk,v,col,dy])=>{
+      const r=L.get(kk+d.v,'rect',{fill:col,rx:3,height:12,class:'hit',tabindex:0});
+      setA(r,{x:bx,y:y+dy-4,width:X(v)-bx,height:12},true,{x:bx,y:y+dy-4,width:0,height:12});
+      r.__d=d;r.__k=kk;
+      if(!r.__h){r.__h=1;hover(r,()=>r.__d.v,()=>[[r.__k==='b'?'Intención base':'Con amistad + resumen',f2(r.__k==='b'?r.__d.b:r.__d.a)],['Aumento',sgn(r.__d.u)],['Personas',r.__d.n]]);r.addEventListener('click',()=>toggleFilter(k,r.__d.v))}
+      const t=L.get('v'+kk+d.v,'text',{style:'font-size:11px;font-weight:600'});setA(t,{x:X(v)+6,y:y+dy+6},true);t.textContent=f2(v);
+    });
+    const u=L.get('u'+d.v,'text',{'text-anchor':'end',style:'font-weight:700;fill:var(--s1)'});setA(u,{x:W,y:y+25},true);u.textContent=sgn(d.u);
+  });
+  L.sweep();
+}
+$('#replay').addEventListener('click',()=>slope(false,false,true));
+const gvar=$('#gvar');Object.keys(VARS).forEach(k=>h('option',{value:k},gvar,VARS[k]));gvar.addEventListener('change',()=>groupbars(false,false));
+R.uplift=(first,resize)=>{slope(first,resize,false);groupbars(first,resize)};
+
+/* =========================================================
+   BARRERAS Y CANALES
+   ========================================================= */
+let bmetric='n',hmetric='n';
+function metric(rs,m){
+  if(m==='n')return rs.length;
+  if(!rs.length)return NaN;
+  return m==='alta'?pct(rs,r=>r.ci>=4):mean(rs,r=>r.ca-r.ci);
+}
+const fmtM=(v,m)=>m==='n'?String(v):m==='alta'?fp(v):sgn(v);
+const bb={};
+function bars(first,resize){
+  const c=$('#bars'),k=$('#bvar').value;
+  if(!bb.svg||resize||bb.k!==k){c.replaceChildren();bb.svg=el('svg',{},null);c.appendChild(bb.svg);bb.L=layer(bb.svg);bb.k=k}
+  const W=wOf(c),L=bb.L,m=bmetric;
+  const data=CATS[k].map(v=>{const rs=rows.filter(r=>r[k]===v);return {v,n:rs.length,val:metric(rs,m),sel:F[k]&&F[k].has(v)}});
+  data.forEach(d=>{if(isNaN(d.val))d.val=0});
+  data.sort((a,b)=>b.val-a.val||b.n-a.n);
+  const rh=36,lw=Math.min(300,W*.42),bx=lw+10,bw=W-bx-90,H=data.length*rh+10;
+  bb.svg.setAttribute('width',W);bb.svg.setAttribute('height',H);bb.svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const mx=m==='alta'?1:Math.max(m==='up'?0.5:1,...data.map(d=>Math.abs(d.val)));
+  data.forEach((d,i)=>{
+    const y=4+i*rh;
+    const lab=L.get('l'+d.v,'text',{class:'t1',style:'font-size:13px'});setA(lab,{x:0,y:y+21},true);
+    const maxch=Math.floor(lw/6.4);lab.textContent=d.v.length>maxch?d.v.slice(0,maxch-1)+'…':d.v;
+    const bg=L.get('bg'+d.v,'rect',{fill:'var(--wash)',rx:5,height:22});setA(bg,{x:bx,y:y+5,width:bw},true);
+    const r=L.get('r'+d.v,'rect',{rx:5,height:22,class:'hit',tabindex:0});
+    const w=Math.max(0,d.val/mx*bw);
+    r.setAttribute('fill',d.sel?'var(--ink)':'var(--s1)');
+    setA(r,{x:bx,y:y+5,width:w},true,{x:bx,y:y+5,width:0,height:22});
+    r.__d=d;if(!r.__h){r.__h=1;hover(r,()=>r.__d.v,()=>[['Casos',r.__d.n],['% alta intención',fp(pct(rows.filter(x=>x[k]===r.__d.v),x=>x.ci>=4))],['Uplift medio',sgn(mean(rows.filter(x=>x[k]===r.__d.v),x=>x.ca-x.ci))]]);
+      r.addEventListener('click',()=>toggleFilter(bb.k,r.__d.v));r.addEventListener('keydown',e=>{if(e.key==='Enter')toggleFilter(bb.k,r.__d.v)})}
+    const t=L.get('t'+d.v,'text',{style:'font-weight:600;font-size:13px'});setA(t,{x:bx+w+8,y:y+21},true);t.textContent=m==='n'?`${d.n} (${fp(d.n/Math.max(1,rows.length))})`:fmtM(d.val,m)+`  · ${d.n}`;
+  });
+  L.sweep();
+}
+const bvar=$('#bvar');Object.keys(VARS).forEach(k=>h('option',{value:k},bvar,VARS[k]));bvar.value='bar';bvar.addEventListener('change',()=>bars(false,false));
+$$('#bmetric button').forEach(b=>b.addEventListener('click',()=>{bmetric=b.dataset.m;$$('#bmetric button').forEach(x=>x.setAttribute('aria-pressed',x===b));bars(false,false)}));
+const hx=$('#hx'),hy=$('#hy');Object.keys(VARS).forEach(k=>{h('option',{value:k},hx,VARS[k]);h('option',{value:k},hy,VARS[k])});hx.value='bar';hy.value='seg';
+[hx,hy].forEach(s=>s.addEventListener('change',()=>heat(false,false)));
+$$('#hmetric button').forEach(b=>b.addEventListener('click',()=>{hmetric=b.dataset.m;$$('#hmetric button').forEach(x=>x.setAttribute('aria-pressed',x===b));heat(false,false)}));
+function lerpCol(a,b,t){const p=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)),A=p(a),B=p(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')}
+function heat(first,resize){
+  const c=$('#heat');c.replaceChildren();
+  const kx=hx.value,ky=hy.value,m=hmetric;
+  const rk=CATS[kx],ck=CATS[ky];
+  const W=Math.max(wOf(c.parentElement),ck.length*96+260),lw=240,hh=70,cw=(W-lw-8)/ck.length,rh=36,H=hh+rk.length*rh+4;
+  const svg=el('svg',{width:W,height:H,viewBox:`0 0 ${W} ${H}`},c);
+  const cells=[];rk.forEach((a,i)=>ck.forEach((b,j)=>{const rs=rows.filter(r=>r[kx]===a&&r[ky]===b);cells.push({a,b,i,j,n:rs.length,val:rs.length?metric(rs,m):NaN})}));
+  const vals=cells.filter(x=>x.n).map(x=>x.val);const lo=m==='up'?Math.min(0,...vals):0,hi=Math.max(...vals,m==='alta'?0.01:0.01);
+  const dark=document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);
+  const c0=dark?'#16365f':'#cde2fb',c1=dark?'#9ec5f4':'#0d366b';
+  ck.forEach((b,j)=>{const t=el('text',{x:lw+cw*j+cw/2,y:hh-10,'text-anchor':'middle',class:'t1',style:'font-size:11px'},svg);
+    const words=b.split(' ');let l1='',l2='';words.forEach(w=>{if((l1+' '+w).length<=Math.floor(cw/6.2)&&!l2)l1=(l1+' '+w).trim();else l2=(l2+' '+w).trim()});
+    t.textContent='';const s1=el('tspan',{x:lw+cw*j+cw/2,dy:l2?-12:0},t,l1);if(l2){el('tspan',{x:lw+cw*j+cw/2,dy:13},t,l2.length>Math.floor(cw/5.8)?l2.slice(0,Math.floor(cw/5.8)-1)+'…':l2)}});
+  rk.forEach((a,i)=>{const t=el('text',{x:lw-10,y:hh+i*rh+rh/2+4,'text-anchor':'end',class:'t1',style:'font-size:12px'},svg);const mc=Math.floor(lw/7);t.textContent=a.length>mc?a.slice(0,mc-1)+'…':a});
+  cells.forEach((x,idx)=>{
+    const t=x.n&&hi>lo?(x.val-lo)/(hi-lo):0;
+    const col=x.n?lerpCol(c0,c1,Math.max(0,Math.min(1,t))):'transparent';
+    const g=el('g',{class:'hit',tabindex:0},svg);
+    const r=el('rect',{x:lw+cw*x.j+2,y:hh+x.i*rh+2,width:cw-4,height:rh-4,rx:6,fill:x.n?'var(--wash)':'none',stroke:x.n?'none':'var(--line)','stroke-dasharray':x.n?'':'3 3'},g);
+    if(x.n){r.style.transition='fill .6s';setTimeout(()=>r.setAttribute('fill',col),20+idx*6)}
+    const tc=x.n?(t>.55?'#fff':'var(--ink)'):'var(--muted)';
+    const lab=el('text',{x:lw+cw*x.j+cw/2,y:hh+x.i*rh+rh/2+4,'text-anchor':'middle',style:`font-weight:600;font-size:12px;fill:${tc}`},g,x.n?fmtM(x.val,m):'');
+    if(x.n){hover(g,()=>`${x.a} · ${x.b}`,()=>[['Casos',x.n],['% alta intención',fp(pct(rows.filter(r=>r[kx]===x.a&&r[ky]===x.b),r=>r.ci>=4))],['Uplift medio',sgn(mean(rows.filter(r=>r[kx]===x.a&&r[ky]===x.b),r=>r.ca-r.ci))]]);
+      const go=()=>{F[kx]=new Set([x.a]);F[ky]=new Set([x.b]);update()};g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter')go()})}
+  });
+}
+R.barreras=(first,resize)=>{bars(first,resize);heat(first,resize)};
+
+/* =========================================================
+   MODELO Y ÁRBOL  (estático)
+   ========================================================= */
+function dotsChart(id,items,{min,max,ref,refLabel,fmt,err}){
+  const c=$(id);c.replaceChildren();const W=wOf(c),rh=44,m={l:150,r:30,t:10,b:30},H=items.length*rh+m.t+m.b,iw=W-m.l-m.r;
+  const svg=el('svg',{width:W,height:H,viewBox:`0 0 ${W} ${H}`},c),X=v=>m.l+(v-min)/(max-min)*iw;
+  for(let v=min;v<=max+1e-9;v+=(max-min)/7){el('line',{class:'grid',x1:X(v),x2:X(v),y1:m.t,y2:H-m.b},svg);el('text',{x:X(v),y:H-m.b+16,'text-anchor':'middle'},svg,fmt(v))}
+  const rl=el('line',{x1:X(ref),x2:X(ref),y1:m.t,y2:H-m.b,stroke:'var(--ink)','stroke-width':1.5,'stroke-dasharray':'4 3'},svg);
+  el('text',{x:X(ref)+6,y:m.t+10,style:'font-weight:600;fill:var(--ink)'},svg,refLabel);
+  items.forEach((it,i)=>{
+    const y=m.t+i*rh+rh/2;el('text',{x:m.l-12,y:y+4,'text-anchor':'end',class:'t1'},svg,it.name);
+    const g=el('g',{class:'hit',tabindex:0},svg);
+    if(err&&it.sd){el('line',{x1:X(it.v-it.sd),x2:X(it.v+it.sd),y1:y,y2:y,stroke:it.color,'stroke-width':2,'stroke-linecap':'round',opacity:.5},g)}
+    const d=el('circle',{cx:X(min),cy:y,r:8,fill:it.color,stroke:'var(--surface)','stroke-width':2},g);
+    run(d,[X(min)],[X(it.v)],v=>d.setAttribute('cx',v[0]),900);
+    el('text',{x:X(it.v),y:y-14,'text-anchor':'middle',class:'t1',style:'font-weight:600'},g,fmt(it.v));
+    hover(g,()=>it.name,()=>it.tip);
+  });
+}
+function impChart(){
+  const c=$('#imp');c.replaceChildren();const W=wOf(c),rh=30,m={l:200,r:30,t:6,b:26},data=MODEL.imp,H=data.length*rh+m.t+m.b,iw=W-m.l-m.r;
+  const lo=-0.04,hi=0.05,X=v=>m.l+(v-lo)/(hi-lo)*iw;
+  const svg=el('svg',{width:W,height:H,viewBox:`0 0 ${W} ${H}`},c);
+  for(let v=-0.04;v<=0.0501;v+=0.01){el('line',{class:'grid',x1:X(v),x2:X(v),y1:m.t,y2:H-m.b},svg);el('text',{x:X(v),y:H-m.b+16,'text-anchor':'middle'},svg,v.toFixed(2))}
+  el('line',{class:'axis',x1:X(0),x2:X(0),y1:m.t,y2:H-m.b},svg);
+  data.forEach((d,i)=>{
+    const y=m.t+i*rh,sig=d.d>2*d.se,col=sig?'var(--s1)':'var(--base)';
+    el('text',{x:m.l-10,y:y+rh/2+4,'text-anchor':'end',class:'t1'},svg,d.v);
+    const g=el('g',{class:'hit',tabindex:0},svg);
+    const x0=X(Math.min(0,d.d)),w=Math.abs(X(d.d)-X(0));
+    const r=el('rect',{x:X(0),y:y+7,width:0,height:rh-14,rx:3,fill:col},g);
+    run(r,[0,X(0)],[w,x0],v=>{r.setAttribute('width',v[0]);r.setAttribute('x',v[1])},800);
+    el('line',{x1:X(d.d-2*d.se),x2:X(d.d+2*d.se),y1:y+rh/2,y2:y+rh/2,stroke:'var(--ink)','stroke-width':1.2},g);
+    el('rect',{x:m.l,y:y,width:iw,height:rh,fill:'transparent'},g);
+    hover(g,()=>d.v,()=>[['Caída de AUC',d.d.toFixed(3)],['Error estándar',d.se.toFixed(3)],['¿Distinguible del azar?',sig?'Sí, apenas':'No']]);
+  });
+}
+const tr={sel:null};
+function treeChart(){
+  const c=$('#tree');c.replaceChildren();
+  const W=Math.max(820,wOf(c.parentElement)),H=470,svg=el('svg',{width:W,height:H,viewBox:`0 0 ${W} ${H}`},c);
+  const nodes=[],edges=[];let leafI=0;const nw=118,nh=62,gapY=118;
+  const lay=(n,depth,par,lab)=>{n.depth=depth;n.par=par;
+    if(!n.no){n.x=leafI++;} else {lay(n.no,depth+1,n,'No');lay(n.si,depth+1,n,'Sí');n.x=(n.no.x+n.si.x)/2}
+    nodes.push(n);if(par)edges.push([par,n,lab])};
+  lay(MODEL.tree,0,null);
+  const px=n=>40+nw/2+n.x*((W-80-nw)/(Math.max(1,leafI-1))),py=n=>14+n.depth*gapY;
+  const anc=n=>{const s=new Set();while(n){s.add(n);n=n.par}return s};
+  const act=tr.sel?anc(tr.sel):null;
+  const gE=el('g',{},svg);const gN=el('g',{},svg);
+  edges.forEach(([a,b,lab])=>{
+    const on=!act||(act.has(a)&&act.has(b));
+    const p=el('path',{d:`M${px(a)},${py(a)+nh} C${px(a)},${py(a)+nh+30} ${px(b)},${py(b)-30} ${px(b)},${py(b)}`,fill:'none',stroke:on&&act?'var(--ink)':'var(--muted)','stroke-width':on&&act?2.5:1.3,opacity:on?1:.25},gE);
+    const len=p.getTotalLength?p.getTotalLength():300;p.style.strokeDasharray=len;p.style.strokeDashoffset=len;p.getBoundingClientRect();p.style.transition='stroke-dashoffset .8s ease';requestAnimationFrame(()=>p.style.strokeDashoffset=0);
+    el('text',{x:(px(a)+px(b))/2+(lab==='Sí'?10:-10),y:(py(a)+nh+py(b))/2+4,'text-anchor':lab==='Sí'?'start':'end',style:'font-size:11px;font-weight:600',opacity:on?1:.25},gE,lab);
+  });
+  const dark=document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);
+  const c0=dark?'#16365f':'#cde2fb',c1=dark?'#9ec5f4':'#0d366b';
+  nodes.forEach(n=>{
+    const on=!act||act.has(n)||(tr.sel&&anc(n).has(tr.sel));
+    const g=el('g',{class:'hit',tabindex:0,opacity:on?1:.3,transform:`translate(${px(n)-nw/2},${py(n)})`},gN);
+    const t=Math.max(0,Math.min(1,(n.p-.0)/1));const col=lerpCol(c0,c1,t);
+    const leaf=!n.no;
+    const box=el('rect',{width:nw,height:nh,rx:10,fill:'var(--surface)',stroke:tr.sel===n?'var(--ink)':'var(--line)','stroke-width':tr.sel===n?2.5:1.2},g);
+    el('rect',{x:0,y:nh-8,width:nw,height:8,rx:0,fill:'var(--wash)'},g);
+    const bar=el('rect',{x:0,y:nh-8,width:0,height:8,fill:col},g);run(bar,[0],[nw*n.p],v=>bar.setAttribute('width',v[0]),900);
+    const q=leaf?(n.p>=.6?'Tiende a alta intención':n.p<=.3?'Tiende a baja intención':'Intención mixta'):n.q;const lines=[];let cur='';q.split(' ').forEach(w=>{if((cur+' '+w).trim().length>19){lines.push(cur);cur=w}else cur=(cur+' '+w).trim()});lines.push(cur);
+    const tt=el('text',{x:nw/2,y:leaf?22:16,'text-anchor':'middle',class:'t1',style:'font-size:11px;font-weight:600'},g);
+    lines.slice(0,2).forEach((l,i)=>el('tspan',{x:nw/2,dy:i?12:0},tt,l.length>21?l.slice(0,20)+'…':l));
+    el('text',{x:nw/2,y:nh-16,'text-anchor':'middle',style:'font-size:11px'},g,`${n.n} casos · ${Math.round(n.p*100)}% alta`);
+    const path=n=>{const a=[];let x=n;while(x.par){a.unshift(`${x.par.q} → ${x===x.par.si?'Sí':'No'}`);x=x.par}return a};
+    hover(g,()=>leaf?'Grupo final':n.q,()=>[['Casos',n.n],['Alta intención',Math.round(n.p*100)+'%'],...path(n).map(s=>[s])]);
+    const go=()=>{tr.sel=tr.sel===n?null:n;treeChart()};g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+  });
+}
+R.modelo=(first,resize)=>{
+  const a=MODEL.auc,ac=MODEL.acc,pc=v=>Math.round(v*100)+'%';
+  dotsChart('#auc',[
+    {name:'Regresión logística',v:a.lr[0],sd:a.lr[1],color:'var(--s1)',tip:[['AUC medio',a.lr[0].toFixed(2)],['Desviación',a.lr[1].toFixed(2)]]},
+    {name:'Random Forest',v:a.rf[0],sd:a.rf[1],color:'var(--s2)',tip:[['AUC medio',a.rf[0].toFixed(2)],['Desviación',a.rf[1].toFixed(2)]]},
+    {name:'Árbol (profundidad 3)',v:a.tree[0],sd:a.tree[1],color:'var(--s3)',tip:[['AUC medio',a.tree[0].toFixed(2)],['Desviación',a.tree[1].toFixed(2)]]}],
+    {min:0.2,max:0.9,ref:.5,refLabel:'Azar',fmt:v=>v.toFixed(2),err:true});
+  dotsChart('#acc',[
+    {name:'Regresión logística',v:ac.lr,color:'var(--s1)',tip:[['Exactitud',pc(ac.lr)]]},
+    {name:'Random Forest',v:ac.rf,color:'var(--s2)',tip:[['Exactitud',pc(ac.rf)]]},
+    {name:'Árbol (profundidad 3)',v:ac.tree,color:'var(--s3)',tip:[['Exactitud',pc(ac.tree)]]}],
+    {min:0.3,max:0.8,ref:ac.base,refLabel:'Referencia '+pc(ac.base),fmt:pc,err:false});
+  impChart();treeChart();
+};
+
+/* =========================================================
+   ASOCIACIONES
+   ========================================================= */
+const ACOLS=['rel','bar','con','ctx','pal','bc','c1','c2','gr','fr'];
+let rulesSort={k:'lift',d:-1},selRule=null,lastRules=[];
+function computeRules(){
+  const n=rows.length;if(n<10)return [];
+  const minC=+$('#minc').value,minL=+$('#minl').value/10,tgt=$('#tgt').value;
+  const items=[];ACOLS.forEach(k=>{const set=[...new Set(rows.map(r=>r[k]))];set.forEach(v=>items.push({k,v,m:rows.map(r=>r[k]===v)}))});
+  items.forEach(it=>it.c=it.m.filter(Boolean).length);
+  const T=[{k:'ci',v:'Alta (≥4)',m:rows.map(r=>r.ci>=4),t:'alta'},{k:'ci',v:'Baja (≤2)',m:rows.map(r=>r.ci<=2),t:'baja'}];
+  T.forEach(it=>it.c=it.m.filter(Boolean).length);
+  const out=[];
+  const add=(A,B)=>{let ab=0;for(let i=0;i<n;i++)if(A.m[i]&&B.m[i])ab++;if(ab<minC)return;const lift=ab*n/(A.c*B.c);if(lift<minL)return;
+    out.push({A,B,ab,sup:ab/n,conf:ab/A.c,lift})};
+  if(tgt==='any'){for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){const A=items[i],B=items[j];if(A.k===B.k||A.c<3||B.c<3)continue;
+      const ab=(()=>{let x=0;for(let q=0;q<n;q++)if(A.m[q]&&B.m[q])x++;return x})();if(ab<minC)continue;
+      const lift=ab*n/(A.c*B.c);if(lift<minL)continue;const o=A.c<=B.c?[A,B]:[B,A];
+      const [P,Q]=ab/A.c>=ab/B.c?[A,B]:[B,A];out.push({A:P,B:Q,ab,sup:ab/n,conf:ab/P.c,lift})}}
+  else{const t=T.find(x=>x.t===tgt);items.forEach(A=>{if(A.c>=3)add(A,t)})}
+  return out;
+}
+const bubble={};
+function rulesView(first,resize){
+  $('#mincv').textContent=$('#minc').value;$('#minlv').textContent=($('#minl').value/10).toFixed(1);
+  let rs=computeRules();rs.forEach(r=>r.key=r.A.k+r.A.v+'|'+r.B.k+r.B.v);lastRules=rs;
+  const kt=rulesSort.k;rs.sort((a,b)=>{const g=r=>kt==='A'?r.A.v:kt==='B'?r.B.v:kt==='ab'?r.ab:r[kt];return (g(a)>g(b)?1:g(a)<g(b)?-1:0)*rulesSort.d});
+  $('#rulecount').textContent=rows.length<10?'Hay muy pocas respuestas con estos filtros para calcular reglas.':`${rs.length} reglas cumplen los mínimos (se muestran las primeras 80). Toca un encabezado para ordenar y una fila para resaltarla en el gráfico.`;
+  // bubble
+  const c=$('#bubble');
+  if(!bubble.svg||resize){c.replaceChildren();bubble.svg=el('svg',{},null);c.appendChild(bubble.svg);bubble.L=layer(bubble.svg)}
+  const W=wOf(c),H=Math.min(440,Math.max(300,W*.5)),m={l:54,r:20,t:14,b:44},iw=W-m.l-m.r,ih=H-m.t-m.b,L=bubble.L;
+  bubble.svg.setAttribute('width',W);bubble.svg.setAttribute('height',H);bubble.svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const top=rs.slice(0,80);
+  const xmax=Math.max(.15,Math.ceil(Math.max(0,...top.map(r=>r.sup))*20)/20),ymax=Math.max(3,Math.ceil(Math.max(0,...top.map(r=>r.lift))));
+  const X=v=>m.l+v/xmax*iw,Y=v=>m.t+ih-(v-.5)/(ymax-.5)*ih;
+  for(let v=1;v<=ymax;v++){const g=L.get('gy'+v,'line',{class:v===1?'axis':'grid'});setA(g,{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v)},false);const t=L.get('ty'+v,'text',{'text-anchor':'end'});setA(t,{x:m.l-8,y:Y(v)+4},false);t.textContent=v}
+  for(let i=0;i*.05<=xmax+1e-9;i++){const v=i*.05,t=L.get('tx'+i,'text',{'text-anchor':'middle'});setA(t,{x:X(v),y:m.t+ih+18},false);t.textContent=Math.round(v*100)+'%'}
+  const lx=L.get('lx','text',{'text-anchor':'middle',class:'t1'});setA(lx,{x:m.l+iw/2,y:H-6},false);lx.textContent='Soporte: % de la muestra con A y B a la vez';
+  const ly=L.get('ly','text',{'text-anchor':'middle',class:'t1',transform:'rotate(-90)'});setA(ly,{x:-(m.t+ih/2),y:14},false);ly.textContent='Lift (1 = azar)';
+  top.forEach(r=>{
+    const g=L.get(r.key,'circle',{class:'hit',tabindex:0,fill:'var(--s1)','fill-opacity':.55,stroke:'var(--surface)','stroke-width':1.5});
+    const rad=4+Math.sqrt(r.ab)*2.4;
+    setA(g,{cx:X(r.sup),cy:Y(r.lift),r:rad},true,{cx:X(r.sup),cy:Y(r.lift),r:0});
+    g.setAttribute('stroke',selRule===r.key?'var(--ink)':'var(--surface)');g.setAttribute('stroke-width',selRule===r.key?3:1.5);
+    g.__r=r;if(!g.__h){g.__h=1;hover(g,()=>`Si «${g.__r.A.v}» entonces «${g.__r.B.v}»`,()=>[['Casos juntos',g.__r.ab],['Soporte',fp(g.__r.sup)],['Confianza',fp(g.__r.conf)],['Lift',g.__r.lift.toFixed(2)]]);
+      g.addEventListener('click',()=>{selRule=selRule===g.__r.key?null:g.__r.key;rulesView(false,false)})}
+  });
+  L.sweep();
+  // table
+  const tb=$('#rules');tb.replaceChildren();
+  const th=h('tr',{},h('thead',{},tb));
+  [['A','Si…'],['B','Entonces…'],['ab','Casos juntos'],['sup','Soporte'],['conf','Confianza'],['lift','Lift']].forEach(([k,n],i)=>{const e=h('th',{class:i>1?'num':''},th,n+(rulesSort.k===k?(rulesSort.d>0?' ▲':' ▼'):''));e.addEventListener('click',()=>{rulesSort={k,d:rulesSort.k===k?-rulesSort.d:-1};rulesView(false,false)})});
+  const body=h('tbody',{},tb);
+  rs.slice(0,80).forEach(r=>{const tr_=h('tr',{class:selRule===r.key?'sel':''},body);
+    h('td',{},tr_,`${VARS[r.A.k]||'Intención de cine'}: ${r.A.v}`);h('td',{},tr_,`${r.B.k==='ci'?'Intención de cine':VARS[r.B.k]}: ${r.B.v}`);
+    h('td',{class:'num'},tr_,String(r.ab));h('td',{class:'num'},tr_,fp(r.sup));h('td',{class:'num'},tr_,fp(r.conf));h('td',{class:'num'},tr_,r.lift.toFixed(2));
+    tr_.addEventListener('click',()=>{selRule=selRule===r.key?null:r.key;rulesView(false,false)})});
+  if(!rs.length){const r=h('tr',{},body);const td=h('td',{colspan:6,class:'empty'},r,'Ninguna regla cumple los mínimos. Baja el lift o los casos.')}
+}
+['minc','minl','tgt'].forEach(id=>$('#'+id).addEventListener('input',()=>rulesView(false,false)));
+R.asoc=(first,resize)=>rulesView(first,resize);
+
+/* =========================================================
+   DATOS
+   ========================================================= */
+let dSort={k:'id',d:1};
+const DCOLS=[['id','ID'],['u','Universidad'],['seg','Segmento'],['rel','Relación con la serie'],['int','Interés'],['pe','Ver episodio'],['ci','Cine'],['ca','Cine con amistad'],['bc','Barrera al cine'],['pal','Palanca']];
+function datos(){
+  const q=$('#q').value.toLowerCase().trim();
+  let rs=rows.filter(r=>!q||Object.values(r).some(v=>String(v).toLowerCase().includes(q)));
+  rs=[...rs].sort((a,b)=>(a[dSort.k]>b[dSort.k]?1:a[dSort.k]<b[dSort.k]?-1:0)*dSort.d);
+  const tb=$('#tbl');tb.replaceChildren();const th=h('tr',{},h('thead',{},tb));
+  DCOLS.forEach(([k,n])=>{const e=h('th',{class:['int','pe','ci','ca'].includes(k)?'num':''},th,n+(dSort.k===k?(dSort.d>0?' ▲':' ▼'):''));e.addEventListener('click',()=>{dSort={k,d:dSort.k===k?-dSort.d:1};datos()})});
+  const body=h('tbody',{},tb);
+  rs.forEach(r=>{const tr_=h('tr',{},body);DCOLS.forEach(([k])=>h('td',{class:['int','pe','ci','ca'].includes(k)?'num':''},tr_,String(r[k])))});
+  if(!rs.length)h('tr',{},body).appendChild(h('td',{colspan:DCOLS.length,class:'empty'},null,'Ninguna respuesta coincide.'));
+}
+$('#q').addEventListener('input',datos);
+$('#csv').addEventListener('click',()=>{
+  const keys=Object.keys(ALL[0]);const esc=v=>`"${String(v).replace(/"/g,'""')}"`;
+  const csv='﻿'+[keys.join(','),...rows.map(r=>keys.map(k=>esc(r[k])).join(','))].join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='respuestas_filtradas.csv';a.click();
+});
+R.datos=()=>datos();
+
+/* ---------- theme + boot ---------- */
+$('#theme').addEventListener('click',()=>{const r=document.documentElement,dark=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);r.dataset.theme=dark?'light':'dark';rendered.barreras=false;R[cur]&&R[cur](false,true)});
+buildFilters();buildTabs();
+const startTab=(location.hash||'').slice(1);if(VIEWS.some(v=>v[0]===startTab))cur=startTab;
+$$('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===cur));
+rows=ALL;syncFilters();show(cur);
+</script>
+</body>
+</html>
